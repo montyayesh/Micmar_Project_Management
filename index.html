@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<!-- saved from url=(0053)https://micmar-enquiry-register.vercel.app/#enquiries -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Micmar Energy | Enquiry Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/"><link href="./Micmar Energy _ Enquiry Register_files/css2" rel="stylesheet">
+<style>
+/* VOICE: Micmar Energy sales office — calm, exact, nothing decorative.
+   IDEA: the enquiry register book: one row per enquiry, left page = customer, right page = quotation & outcome.
+   PICTURE: the live register itself, with a status board strip above it.
+   COLOUR and TYPE: Micmar navy and sun orange on steel; white sheets; red only for losses/overdue; Inter Tight + Inter.
+   LAYOUT: top bar, KPI strip, filters, register table; editor opens as a two-page sheet. */
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--sheet:light-dark(#fff,#1e2226);--line:light-dark(#c3cad1,#333a41);--ink:light-dark(#111417,#eef1f4);--mute:light-dark(#56606a,#9aa5b0);--red:#e8251a;--soft:light-dark(#eef1f3,#262b31);--navy:#0a508b;--sun:#f39200}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--line);background:var(--sheet);cursor:pointer;font-weight:600}
+button.pri{background:var(--navy);border-color:var(--navy);color:#fff}button.ghost{background:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--sheet)}
+textarea{min-height:96px;resize:vertical}label{display:block;font-size:13px;color:var(--mute);font-weight:600;margin:12px 0 4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px)}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap;color:#fff}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script><script src="./Micmar Energy _ Enquiry Register_files/xlsx.full.min.js.download"></script></head><body>
+
+<style>
+.top{background:var(--navy);color:#fff;border-bottom:5px solid var(--sun)}
+.brand{display:flex;gap:14px;align-items:center}.brand img{height:56px;width:auto;background:#fff;border-radius:6px;padding:4px 8px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:14px}
+.top h1{font-size:28px}.top small{color:#cfe0f0;display:block;font-size:13px}
+.me{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.me b{font-weight:600}
+.role{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid #8fb3d6;color:#fff}
+.role.sa{background:var(--sun);border-color:var(--sun);color:#111}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><img src="data:image/jpeg;base64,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" alt="Micmar Energy"><div><h1>Enquiry Register</h1><small>Micmar Energy · customer enquiries, quotations and outcomes</small></div></div>
+  <div class="me"><span id="meName"><b>Monty Silva</b></span><span class="role sa" id="meRole">Super admin</span><button type="button" id="installBtn" class="ghost" style="color:#fff;border-color:#8fb3d6" hidden="">Install app</button><button type="button" id="teamBtn" class="ghost" style="color:#fff;border-color:#8fb3d6">Team access</button></div>
+</div></header>
+
+<style>
+.per{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.seg{display:inline-flex;border:1px solid var(--navy);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:var(--sheet);color:var(--navy);min-width:96px}
+:root[data-theme=dark] .seg button,.seg button{color:light-dark(var(--navy),#cfe0f0)}
+.seg button.on{background:var(--navy);color:#fff}
+.per input,.per select{width:auto;min-width:170px}.per .sub{flex:1 1 260px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:14px}
+.kpi{background:var(--sheet);padding:14px 16px}.kpi span{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.kpi b{font:700 clamp(24px,3vw,34px)/1.1 "Inter Tight",sans-serif;white-space:nowrap}.kpi em{display:block;font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.kpi.hot b{color:var(--red)}.kpi.win b{color:#1f9d55}.late{color:var(--red);font-weight:600}
+.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.board{background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:16px}.board.w2{grid-column:span 2}.board.w3{grid-column:1/-1}
+@media(max-width:980px){.boards{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.board.w2{grid-column:1/-1}}
+@media(max-width:640px){.boards{grid-template-columns:minmax(0,1fr)}}
+.board h2{font-size:18px;margin-bottom:12px}.board h2 small{font:500 13px Inter,sans-serif;color:var(--mute);margin-left:6px}
+.dn{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:center}.dn svg{width:150px;height:150px;display:block}
+@media(max-width:380px){.dn{grid-template-columns:minmax(0,1fr)}.dn svg{margin:auto}}
+.lg{display:grid;gap:5px;font-size:13px}.lg div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center}
+.lg i{width:12px;height:12px;border-radius:3px}.lg span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lg b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.brow{display:grid;grid-template-columns:9em minmax(0,1fr) 3em 7em;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.brow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brow .n,.brow .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.brow .v{color:#1f9d55;font-weight:600}
+@media(max-width:520px){.brow{grid-template-columns:7em minmax(0,1fr) 2.5em}.brow .v{display:none}}
+.bar{display:flex;height:18px;background:var(--soft);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.empty{color:var(--mute);font-size:14px}
+</style>
+<style>
+.tabs{display:flex;gap:4px;margin-top:18px;border-bottom:3px solid var(--navy);overflow-x:auto}
+.tabs a{display:flex;align-items:center;padding:0 20px;min-height:46px;font-weight:600;text-decoration:none;color:var(--ink);border-radius:8px 8px 0 0;background:var(--sheet);white-space:nowrap}
+.tabs a.on{background:var(--navy);color:#fff}.tabs a[hidden],.per[hidden]{display:none}
+</style>
+<section class="wrap">
+  <nav class="tabs" aria-label="Sections"><a href="https://micmar-enquiry-register.vercel.app/#enquiries" id="tabEnq" class="on">Enquiries &amp; quotations</a><a href="https://micmar-enquiry-register.vercel.app/#planner" id="tabPlan" class="">Activities &amp; events</a><a href="https://micmar-enquiry-register.vercel.app/#kpi" id="tabKpi" class="">Department KPIs</a></nav>
+  <div class="per" id="perBar">
+    <div class="seg" id="seg"><button type="button" data-v="month" class="on">Monthly</button><button type="button" data-v="year">Yearly</button><button type="button" data-v="all">All time</button></div>
+    <input type="month" id="pMonth" aria-label="Month"><select id="pYear" aria-label="Year" hidden=""><option>2026</option></select>
+    <span class="sub" id="perNote">2 won this month (ZMW 33,423) — moved out of the monthly list into the 2026 year record.</span>
+  </div>
+</section>
+<div id="pgEnq">
+<section class="wrap">
+  <div class="kpis" id="kpis"><div class="kpi "><span>Enquiries</span><b>7</b><em>December 2026</em></div><div class="kpi "><span>Open</span><b>5</b><em>ZMW 366,381 in play</em></div><div class="kpi "><span>Quotations sent</span><b>7</b><em>ZMW 399,804</em></div><div class="kpi win"><span>Won → year record</span><b>2</b><em>ZMW 33,423</em></div><div class="kpi "><span>Lost / cancelled</span><b>0</b></div><div class="kpi "><span>Win : loss</span><b>2 : 0</b><em>Win rate 100%</em></div><div class="kpi "><span>Overdue to close</span><b>0</b><em>Past expected date</em></div><div class="kpi "><span>Site assessments</span><b>0</b><em>to schedule</em></div></div>
+  <div class="boards">
+    <div class="board"><h2>Progress mix</h2><div class="dn" id="dStatus"><svg viewBox="0 0 200 200" role="img" aria-label="enquiries"><circle cx="100" cy="100" r="78" fill="none" stroke="var(--soft)" stroke-width="32"></circle><circle cx="100" cy="100" r="78" fill="none" stroke="#128a8a" stroke-width="32" stroke-dasharray="348.56318140000553 141.52527256000218" stroke-dashoffset="0" transform="rotate(-90 100 100)"><title>Quotation Sent: 5 (71%)</title></circle><circle cx="100" cy="100" r="78" fill="none" stroke="#1f9d55" stroke-width="32" stroke-dasharray="138.5252725600022 351.56318140000553" stroke-dashoffset="-350.06318140000553" transform="rotate(-90 100 100)"><title>Won: 2 (29%)</title></circle><text x="100" y="100" text-anchor="middle" font-size="34" font-weight="700" fill="currentColor" font-family="Inter Tight,Arial,sans-serif">7</text><text x="100" y="124" text-anchor="middle" font-size="13" fill="currentColor" opacity=".65" font-family="Inter,Arial,sans-serif">enquiries</text></svg><div class="lg"><div><i style="background:#128a8a"></i><span>Quotation Sent</span><b>5 · 71%</b></div><div><i style="background:#1f9d55"></i><span>Won</span><b>2 · 29%</b></div></div></div></div>
+    <div class="board"><h2>Win / loss</h2><div class="dn" id="dWin"><svg viewBox="0 0 200 200" role="img" aria-label="win : loss"><circle cx="100" cy="100" r="78" fill="none" stroke="var(--soft)" stroke-width="32"></circle><circle cx="100" cy="100" r="78" fill="none" stroke="#1f9d55" stroke-width="32" stroke-dasharray="138.5252725600022 351.56318140000553" stroke-dashoffset="0" transform="rotate(-90 100 100)"><title>Won: 2 (29%)</title></circle><circle cx="100" cy="100" r="78" fill="none" stroke="#2f6fde" stroke-width="32" stroke-dasharray="348.56318140000553 141.52527256000218" stroke-dashoffset="-140.0252725600022" transform="rotate(-90 100 100)"><title>Still open: 5 (71%)</title></circle><text x="100" y="100" text-anchor="middle" font-size="34" font-weight="700" fill="currentColor" font-family="Inter Tight,Arial,sans-serif">2 : 0</text><text x="100" y="124" text-anchor="middle" font-size="13" fill="currentColor" opacity=".65" font-family="Inter,Arial,sans-serif">win : loss</text></svg><div class="lg"><div><i style="background:#1f9d55"></i><span>Won</span><b>2 · 29%</b></div><div><i style="background:#2f6fde"></i><span>Still open</span><b>5 · 71%</b></div></div></div></div>
+    <div class="board"><h2>Type of enquiry</h2><div class="dn" id="dType"><svg viewBox="0 0 200 200" role="img" aria-label="types"><circle cx="100" cy="100" r="78" fill="none" stroke="var(--soft)" stroke-width="32"></circle><circle cx="100" cy="100" r="78" fill="none" stroke="#6b7682" stroke-width="32" stroke-dasharray="418.5758176800066 71.51263628000112" stroke-dashoffset="0" transform="rotate(-90 100 100)"><title>Customer Supply: 6 (86%)</title></circle><circle cx="100" cy="100" r="78" fill="none" stroke="#128a8a" stroke-width="32" stroke-dasharray="68.5126362800011 421.5758176800066" stroke-dashoffset="-420.0758176800066" transform="rotate(-90 100 100)"><title>Customer Project: 1 (14%)</title></circle><text x="100" y="100" text-anchor="middle" font-size="34" font-weight="700" fill="currentColor" font-family="Inter Tight,Arial,sans-serif">2</text><text x="100" y="124" text-anchor="middle" font-size="13" fill="currentColor" opacity=".65" font-family="Inter,Arial,sans-serif">types</text></svg><div class="lg"><div><i style="background:#6b7682"></i><span>Customer Supply</span><b>6 · 86%</b></div><div><i style="background:#128a8a"></i><span>Customer Project</span><b>1 · 14%</b></div></div></div></div>
+    <div class="board w3"><h2 id="monTitle">2026 month by month</h2><div class="fig" id="monFig"><svg viewBox="0 0 1114 300" width="1114" height="300" role="img" aria-label="Monthly enquiries chart" font-family="Inter,Arial,sans-serif" font-size="12"><line x1="34" x2="1052" y1="274" y2="274" stroke="#8892"></line><text x="28" y="278" text-anchor="end" fill="currentColor" opacity=".6">0</text><line x1="34" x2="1052" y1="144" y2="144" stroke="#8892"></line><text x="28" y="148" text-anchor="end" fill="currentColor" opacity=".6">4</text><line x1="34" x2="1052" y1="14" y2="14" stroke="#8892"></line><text x="28" y="18" text-anchor="end" fill="currentColor" opacity=".6">8</text><text x="76.41666666666666" y="292" text-anchor="middle" fill="currentColor" opacity="0.65" font-weight="400">Jan</text><text x="161.25" y="292" text-anchor="middle" fill="currentColor" opacity="0.65" font-weight="400">Feb</text><text x="246.08333333333331" y="292" text-anchor="middle" fill="currentColor" opacity="0.65" font-weight="400">Mar</text><text x="330.9166666666667" y="292" text-anchor="middle" fill="currentColor" opacity="0.65" font-weight="400">Apr</text><text x="415.75" y="292" text-anchor="middle" fill="currentColor" opacity="0.65" font-weight="400">May</text><text x="500.5833333333333" y="292" text-anchor="middle" fill="currentColor" opacity="0.65" font-weight="400">Jun</text><text x="585.4166666666666" y="292" text-anchor="middle" fill="currentColor" opacity="0.65" font-weight="400">Jul</text><text x="670.2499999999999" y="292" text-anchor="middle" fill="currentColor" opacity="0.65" font-weight="400">Aug</text><text x="755.0833333333333" y="292" text-anchor="middle" fill="currentColor" opacity="0.65" font-weight="400">Sep</text><text x="839.9166666666666" y="292" text-anchor="middle" fill="currentColor" opacity="0.65" font-weight="400">Oct</text><text x="924.7499999999999" y="292" text-anchor="middle" fill="currentColor" opacity="0.65" font-weight="400">Nov</text><rect x="968.1666666666666" y="8" width="82.83333333333333" height="266" rx="5" fill="#f3920022"></rect><rect x="983.5833333333333" y="46.5" width="16" height="227.5" rx="2" fill="#0a508b"><title>Dec: 7 received</title></rect><rect x="1001.5833333333333" y="209" width="16" height="65" rx="2" fill="#1f9d55"><title>Dec: 2 won</title></rect><text x="1009.5833333333333" y="292" text-anchor="middle" fill="currentColor" opacity="1" font-weight="700">Dec</text><polyline points="76.41666666666666,274 161.25,274 246.08333333333331,274 330.9166666666667,274 415.75,274 500.5833333333333,274 585.4166666666666,274 670.2499999999999,274 755.0833333333333,274 839.9166666666666,274 924.7499999999999,274 1009.5833333333333,14" fill="none" stroke="#f39200" stroke-width="2.5" stroke-linejoin="round"></polyline><circle cx="76.41666666666666" cy="274" r="3.5" fill="#f39200"><title>Jan: ZMW 0 won so far</title></circle><circle cx="161.25" cy="274" r="3.5" fill="#f39200"><title>Feb: ZMW 0 won so far</title></circle><circle cx="246.08333333333331" cy="274" r="3.5" fill="#f39200"><title>Mar: ZMW 0 won so far</title></circle><circle cx="330.9166666666667" cy="274" r="3.5" fill="#f39200"><title>Apr: ZMW 0 won so far</title></circle><circle cx="415.75" cy="274" r="3.5" fill="#f39200"><title>May: ZMW 0 won so far</title></circle><circle cx="500.5833333333333" cy="274" r="3.5" fill="#f39200"><title>Jun: ZMW 0 won so far</title></circle><circle cx="585.4166666666666" cy="274" r="3.5" fill="#f39200"><title>Jul: ZMW 0 won so far</title></circle><circle cx="670.2499999999999" cy="274" r="3.5" fill="#f39200"><title>Aug: ZMW 0 won so far</title></circle><circle cx="755.0833333333333" cy="274" r="3.5" fill="#f39200"><title>Sep: ZMW 0 won so far</title></circle><circle cx="839.9166666666666" cy="274" r="3.5" fill="#f39200"><title>Oct: ZMW 0 won so far</title></circle><circle cx="924.7499999999999" cy="274" r="3.5" fill="#f39200"><title>Nov: ZMW 0 won so far</title></circle><circle cx="1009.5833333333333" cy="14" r="3.5" fill="#f39200"><title>Dec: ZMW 33,423 won so far</title></circle><text x="1058" y="18" fill="#c27400" font-weight="600">33k</text><text x="1058" y="278" fill="#c27400">0</text></svg></div>
+      <div class="legend"><span><i style="background:#0a508b"></i>Enquiries received</span><span><i style="background:#1f9d55"></i>Won</span><span><i style="background:#e8251a"></i>Lost / cancelled</span><span><i style="background:#f39200"></i>Won value, accumulated (ZMW, right scale)</span></div></div>
+    <div class="board w2"><h2>By person handling <small>count and value won</small></h2><div id="byPerson"><div class="brow"><span class="nm">Febbie Chisala</span><div class="bar" title="Won 2, open 2, lost 0 — win : loss 2 : 0"><i style="width:50%;background:#1f9d55"></i><i style="width:50%;background:#2f6fde"></i><i style="width:0%;background:#e8251a"></i></div><span class="n">4</span><span class="v">33k</span></div><div class="brow"><span class="nm">Viraj Wijesinghe</span><div class="bar" title="Won 0, open 2, lost 0 — win : loss –"><i style="width:0%;background:#1f9d55"></i><i style="width:50%;background:#2f6fde"></i><i style="width:0%;background:#e8251a"></i></div><span class="n">2</span><span class="v">–</span></div><div class="brow"><span class="nm">Chisambisha Pole</span><div class="bar" title="Won 0, open 1, lost 0 — win : loss –"><i style="width:0%;background:#1f9d55"></i><i style="width:25%;background:#2f6fde"></i><i style="width:0%;background:#e8251a"></i></div><span class="n">1</span><span class="v">–</span></div></div>
+      <div class="legend"><span><i style="background:#1f9d55"></i>Won</span><span><i style="background:#2f6fde"></i>Open</span><span><i style="background:#e8251a"></i>Lost / cancelled</span></div></div>
+    <div class="board"><h2>Quotation value</h2><div id="valBox"><div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>Quotation Sent</span><b style="white-space:nowrap">ZMW 366,381</b></div><div class="bar"><i style="width:100%;background:#128a8a"></i></div></div><div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>Won</span><b style="white-space:nowrap">ZMW 33,423</b></div><div class="bar"><i style="width:9.122473858351997%;background:#1f9d55"></i></div></div></div></div>
+  </div>
+</section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:22px 0 12px}
+.tools .f{flex:1 1 160px}.tools .f.wide{flex:2 1 240px}.tools label{margin-top:0}
+.reg{background:var(--sheet);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:40px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:10px 12px;border-bottom:2px solid var(--navy);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}select.inl{min-height:38px;padding:4px 8px;font-size:14px;width:auto;max-width:210px;border-left-width:6px;font-weight:600}tbody tr:hover{background:var(--soft)}
+td.d{white-space:nowrap;font-variant-numeric:tabular-nums}.sub{color:var(--mute);font-size:13px}
+.note{font-size:13px;color:var(--mute);padding:12px 16px}
+</style>
+<main class="wrap">
+  <div class="tools">
+    <div class="f wide"><label for="q">Search</label><input id="q" placeholder="Customer, company, phone, detail, ref…"></div>
+    <div class="f"><label for="fStatus">Progress</label><select id="fStatus"><option value="">All</option><option value="open">All open</option><option value="overdue">Overdue to close</option><option value="assess_todo">Site assessment to schedule</option><option value="assess_plan">Site assessment scheduled</option><option value="new">New</option><option value="eval">Quotation in Progress</option><option value="quoted">Quotation Sent</option><option value="funds">In Progress</option><option value="won">Won</option><option value="lost">Lost</option><option value="completed">Completed</option></select></div>
+    <div class="f"><label for="fPerson">Handled by</label><select id="fPerson"><option value="">Everyone</option><option value="e87731a5-2bfd-4be9-a406-03f5e832444b">Chisambisha Pole</option><option value="183b2954-ccd9-4c25-90f2-1be8d5440814">Febbie Chisala</option><option value="1bf1d452-d457-4983-98e7-7a97c3a4fe5d">Viraj Wijesinghe</option></select></div>
+    <button id="importBtn" class="ghost">Import Excel</button><input type="file" id="impFile" accept=".xlsx,.xls,.xlsm,.csv" hidden="">
+    <button id="reportBtn" class="pri" hidden="">Download PDF Report</button>
+    <button id="exportBtn" class="ghost" hidden="">Export CSV</button>
+    <button id="newBtn" class="pri">+ New enquiry</button>
+  </div>
+  <div class="reg">
+    <div class="scroll"><table class="stack"><thead><tr>
+      <th>Ref</th><th>Received</th><th>Customer</th><th>Enquiry</th><th>Quotation sent</th><th>Handled by</th><th>Progress</th><th>Closing date</th>
+    </tr></thead><tbody id="rows"><tr data-id="b7359b23-e2ef-45eb-bdc7-d661b9725611" tabindex="0"><td class="d" data-l="Ref">ENQ-261208-5QT0</td><td class="d" data-l="Received">8 Dec 2026</td>
+    <td data-l="Customer"><b>Cash Customer</b><div class="sub">Cash Customer</div><div class="sub"></div></td>
+    <td data-l="Enquiry">5KVA Inverter, Battery and Solar Panels<div class="sub">Customer Supply</div></td>
+    <td class="d" data-l="Quotation sent">8 Dec 2026<div class="sub">ENRQ0001311</div><div><b>ZMW 44,990</b></div></td>
+    <td data-l="Handled by">Febbie Chisala</td>
+    <td data-l="Progress"><select class="inl" data-id="b7359b23-e2ef-45eb-bdc7-d661b9725611" aria-label="Status" style="border-left-color:#128a8a"><option value="new">New</option><option value="eval">Quotation in Progress</option><option value="quoted" selected="">Quotation Sent</option><option value="funds">In Progress</option><option value="won">Won</option><option value="lost">Lost</option><option value="completed">Completed</option></select></td>
+    <td class="d" data-l="Closing date"><span class="sub">—</span></td></tr><tr data-id="5317d4bf-a852-48a3-88bd-1d211618c086" tabindex="0"><td class="d" data-l="Ref">ENQ-261208-YE45</td><td class="d" data-l="Received">8 Dec 2026</td>
+    <td data-l="Customer"><b>Parrogate Ginneries Ltd</b><div class="sub">Parrogate Ginneries Ltd</div><div class="sub"></div></td>
+    <td data-l="Enquiry">Bosch Carrying Case Drill<div class="sub">Customer Supply</div></td>
+    <td class="d" data-l="Quotation sent">8 Dec 2026<div class="sub">ENRQ0001312q</div><div><b>ZMW 25,200</b></div></td>
+    <td data-l="Handled by">Febbie Chisala</td>
+    <td data-l="Progress"><select class="inl" data-id="5317d4bf-a852-48a3-88bd-1d211618c086" aria-label="Status" style="border-left-color:#128a8a"><option value="new">New</option><option value="eval">Quotation in Progress</option><option value="quoted" selected="">Quotation Sent</option><option value="funds">In Progress</option><option value="won">Won</option><option value="lost">Lost</option><option value="completed">Completed</option></select></td>
+    <td class="d" data-l="Closing date"><span class="sub">—</span></td></tr><tr data-id="807510f3-7256-4157-9f70-b367ffece53c" tabindex="0"><td class="d" data-l="Ref">ENQ-261208-4GW2</td><td class="d" data-l="Received">8 Dec 2026</td>
+    <td data-l="Customer"><b>Total Energy</b><div class="sub">Total Energy</div><div class="sub">- · belden.masenke@totalenergies.com</div></td>
+    <td data-l="Enquiry">Supply and delivery ATS panel for the generator<div class="sub">Customer Supply</div></td>
+    <td class="d" data-l="Quotation sent">8 Dec 2026<div class="sub">2026-081201</div><div><b>ZMW 27,794</b></div></td>
+    <td data-l="Handled by">Viraj Wijesinghe</td>
+    <td data-l="Progress"><select class="inl" data-id="807510f3-7256-4157-9f70-b367ffece53c" aria-label="Status" style="border-left-color:#128a8a"><option value="new">New</option><option value="eval">Quotation in Progress</option><option value="quoted" selected="">Quotation Sent</option><option value="funds">In Progress</option><option value="won">Won</option><option value="lost">Lost</option><option value="completed">Completed</option></select></td>
+    <td class="d" data-l="Closing date"><span class="">30 Dec 2026</span><div class="sub">Expected</div></td></tr><tr data-id="fd27fcd9-9dbe-45cb-ab1d-5c01398e0be4" tabindex="0"><td class="d" data-l="Ref">ENQ-261208-YCZZ</td><td class="d" data-l="Received">8 Dec 2026</td>
+    <td data-l="Customer"><b>Plascon</b><div class="sub">Plascon</div><div class="sub">- · misheckm@kansaiplascon.co.zm</div></td>
+    <td data-l="Enquiry">New plascon office building area Access control system installation<div class="sub">Customer Project</div></td>
+    <td class="d" data-l="Quotation sent">8 Dec 2026<div class="sub">2026-011201</div><div><b>ZMW 110,897</b></div></td>
+    <td data-l="Handled by">Viraj Wijesinghe</td>
+    <td data-l="Progress"><select class="inl" data-id="fd27fcd9-9dbe-45cb-ab1d-5c01398e0be4" aria-label="Status" style="border-left-color:#128a8a"><option value="new">New</option><option value="eval">Quotation in Progress</option><option value="quoted" selected="">Quotation Sent</option><option value="funds">In Progress</option><option value="won">Won</option><option value="lost">Lost</option><option value="completed">Completed</option></select></td>
+    <td class="d" data-l="Closing date"><span class="">30 Dec 2026</span><div class="sub">Expected</div></td></tr><tr data-id="3c4d0546-1891-4ffb-a950-2cf3ecfdac99" tabindex="0"><td class="d" data-l="Ref">ENQ-261208-CXZ4</td><td class="d" data-l="Received">8 Dec 2026</td>
+    <td data-l="Customer"><b>Paul Chikwekwe</b><div class="sub">Labtech Zambia</div><div class="sub">0978909876 · labtech@gmail.com</div></td>
+    <td data-l="Enquiry">smc Valve terminals<div class="sub">Customer Supply</div></td>
+    <td class="d" data-l="Quotation sent">8 Dec 2026<div><b>ZMW 157,500</b></div></td>
+    <td data-l="Handled by">Chisambisha Pole</td>
+    <td data-l="Progress"><select class="inl" data-id="3c4d0546-1891-4ffb-a950-2cf3ecfdac99" aria-label="Status" style="border-left-color:#128a8a"><option value="new">New</option><option value="eval">Quotation in Progress</option><option value="quoted" selected="">Quotation Sent</option><option value="funds">In Progress</option><option value="won">Won</option><option value="lost">Lost</option><option value="completed">Completed</option></select></td>
+    <td class="d" data-l="Closing date"><span class="">16 Dec 2026</span><div class="sub">Expected</div></td></tr></tbody></table></div>
+    <div class="note" id="note">5 enquiries — December 2026. 2 won this month are kept in the year record (switch to Yearly).</div>
+  </div>
+</main>
+</div>
+
+<style>
+.khead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:20px}
+.khead h2{font-size:clamp(22px,3vw,30px)}.khead .r{display:flex;gap:8px;flex-wrap:wrap}
+.kgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:14px}
+@media(max-width:820px){.kgrid{grid-template-columns:minmax(0,1fr)}}
+.krow{display:grid;grid-template-columns:2em 10em minmax(0,1fr) 4.2em 11.5em;gap:10px;align-items:center;margin:8px 0;font-size:14px;cursor:pointer}
+.krow .rk{font:700 18px "Inter Tight",sans-serif;color:var(--mute)}.krow .sc{font:700 20px "Inter Tight",sans-serif;text-align:right}
+.krow .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+@media(max-width:560px){.krow{grid-template-columns:1.6em minmax(0,1fr) 3.6em}.krow .bar{grid-column:1/-1;order:5}.krow .pill{display:none}}
+.ktab td,.ktab th{text-align:center;white-space:nowrap}.ktab td:nth-child(2),.ktab th:nth-child(2){text-align:left}
+.ktab td b{display:block;font-size:15px}.ktab td small{color:var(--mute)}
+.cell-g{background:#1f9d5522}.cell-b{background:#2f6fde1f}.cell-a{background:#c98a0024}.cell-r{background:#e8251a1f}
+.kdet td,.kdet th{padding:8px 10px}.kdet input{min-height:40px;max-width:130px}
+.crit{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1.8fr) minmax(0,1fr) 5.5em minmax(0,1fr) 44px;gap:8px;align-items:end;padding:8px 0;border-bottom:1px solid var(--line)}
+.crit label{margin-top:0}.crit button{padding:0;width:44px}
+@media(max-width:760px){.crit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.crit button{width:100%}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chip{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:4px 6px 4px 12px;font-size:14px;background:var(--sheet)}
+.chip button{min-height:30px;padding:0 10px;border-radius:99px;font-size:13px}.chip.off{opacity:.55;text-decoration:line-through}
+</style>
+<style>
+.ptool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:20px}
+.ptool h2{font-size:clamp(22px,3vw,30px);min-width:9em}.ptool .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ptool select{width:auto}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px;margin:14px 0 40px}
+@media(max-width:980px){.pl{grid-template-columns:minmax(0,1fr)}}
+.cal{background:var(--sheet);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cal .dh,.cal .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal .dh div{padding:8px;font-size:13px;font-weight:600;color:#fff;background:var(--navy);text-align:center}
+.day{min-height:112px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.day:nth-child(7n){border-right:0}.day.out{background:var(--soft);opacity:.6}.day.we{background:light-dark(#f7f9fa,#1a1e22)}
+.day .n{font:600 13px "Inter Tight",sans-serif;align-self:flex-start;min-width:24px;height:24px;display:grid;place-items:center;border-radius:99px}
+.day.today .n{background:var(--sun);color:#111}
+.ch{display:block;font-size:12px;line-height:1.25;padding:2px 6px;border-radius:4px;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:0;min-height:0;text-align:left;font-weight:500;width:100%}
+.ch.done{opacity:.55;text-decoration:line-through}.more{font-size:12px;color:var(--mute)}
+@media(max-width:640px){.day{min-height:64px}.ch{font-size:0;height:6px;padding:0}.more{font-size:11px}}
+.agenda{background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:14px 16px;align-self:start}
+.agenda h3{font-size:17px;margin-bottom:6px}.ag-d{font:600 13px Inter,sans-serif;color:var(--mute);margin:14px 0 6px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.ag{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:10px;padding:7px 8px;border-radius:6px;cursor:pointer;border-left:5px solid}
+.ag:hover{background:var(--soft)}.ag .t{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.ag b{display:block}.ag small{color:var(--mute);display:block}
+.tl{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute);margin-top:10px}.tl i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+</style>
+<div id="pgPlan" hidden="">
+<section class="wrap">
+  <div class="ptool"><h2 id="calTitle">December 2026</h2>
+    <div class="r"><button type="button" class="ghost" id="calPrev" aria-label="Previous month">‹</button><button type="button" class="ghost" id="calToday">Today</button><button type="button" class="ghost" id="calNext" aria-label="Next month">›</button>
+    <select id="calType" aria-label="Show"><option value="">All activities</option><option>Site assessment</option><option>Installation</option><option>Customer visit</option><option>Meeting</option><option>Event / exhibition</option><option>Training</option><option>Delivery / logistics</option><option>Leave / absence</option><option>Other</option></select><button type="button" class="ghost" id="calPdf">PDF</button><button type="button" class="pri" id="actNew">+ New activity</button></div></div>
+  <div class="tl" id="calLegend"><span><i style="background:#f39200"></i>Site assessment</span><span><i style="background:#0a508b"></i>Installation</span><span><i style="background:#128a8a"></i>Customer visit</span><span><i style="background:#2f6fde"></i>Meeting</span><span><i style="background:#a3343a"></i>Event / exhibition</span><span><i style="background:#8a6d3b"></i>Training</span><span><i style="background:#1f9d55"></i>Delivery / logistics</span><span><i style="background:#6b7682"></i>Leave / absence</span><span><i style="background:#3d4650"></i>Other</span></div>
+  <div class="pl">
+    <div class="cal"><div class="dh"><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div></div><div class="wk" id="calGrid"><div class="day out" data-d="2026-11-30"><span class="n">30</span></div><div class="day" data-d="2026-12-01"><span class="n">1</span></div><div class="day" data-d="2026-12-02"><span class="n">2</span></div><div class="day" data-d="2026-12-03"><span class="n">3</span></div><div class="day" data-d="2026-12-04"><span class="n">4</span></div><div class="day we" data-d="2026-12-05"><span class="n">5</span></div><div class="day we" data-d="2026-12-06"><span class="n">6</span></div><div class="day" data-d="2026-12-07"><span class="n">7</span></div><div class="day today" data-d="2026-12-08"><span class="n">8</span></div><div class="day" data-d="2026-12-09"><span class="n">9</span></div><div class="day" data-d="2026-12-10"><span class="n">10</span><button type="button" class="ch" style="background:#8a6d3b" data-kind="act" data-id="dd4e0c45-c930-4d44-9413-a9c2fe8ab9a6" title="09:00:00 Kitwe Training — monty@micmar.co.zm">09:00:00 Kitwe Training</button></div><div class="day" data-d="2026-12-11"><span class="n">11</span></div><div class="day we" data-d="2026-12-12"><span class="n">12</span></div><div class="day we" data-d="2026-12-13"><span class="n">13</span></div><div class="day" data-d="2026-12-14"><span class="n">14</span></div><div class="day" data-d="2026-12-15"><span class="n">15</span></div><div class="day" data-d="2026-12-16"><span class="n">16</span></div><div class="day" data-d="2026-12-17"><span class="n">17</span></div><div class="day" data-d="2026-12-18"><span class="n">18</span></div><div class="day we" data-d="2026-12-19"><span class="n">19</span></div><div class="day we" data-d="2026-12-20"><span class="n">20</span></div><div class="day" data-d="2026-12-21"><span class="n">21</span></div><div class="day" data-d="2026-12-22"><span class="n">22</span></div><div class="day" data-d="2026-12-23"><span class="n">23</span></div><div class="day" data-d="2026-12-24"><span class="n">24</span></div><div class="day" data-d="2026-12-25"><span class="n">25</span></div><div class="day we" data-d="2026-12-26"><span class="n">26</span></div><div class="day we" data-d="2026-12-27"><span class="n">27</span></div><div class="day" data-d="2026-12-28"><span class="n">28</span></div><div class="day" data-d="2026-12-29"><span class="n">29</span></div><div class="day" data-d="2026-12-30"><span class="n">30</span></div><div class="day" data-d="2026-12-31"><span class="n">31</span></div><div class="day out" data-d="2027-01-01"><span class="n">1</span></div><div class="day out we" data-d="2027-01-02"><span class="n">2</span></div><div class="day out we" data-d="2027-01-03"><span class="n">3</span></div></div></div>
+    <div class="agenda"><h3>Coming up — next 3 weeks</h3><div id="agenda"><div class="ag-d">Thu 10 Dec 2026</div><div class="ag" style="border-left-color:#8a6d3b" data-kind="act" data-id="dd4e0c45-c930-4d44-9413-a9c2fe8ab9a6" tabindex="0" role="button"><span class="t">09:00:00</span><div><b>Kitwe Training</b><small>Training · Kitwe Micmar · monty@micmar.co.zm</small></div></div></div></div>
+  </div>
+</section>
+</div>
+<div id="pgKpi" hidden="">
+<section class="wrap">
+  <div class="khead"><h2 id="kTitle">Sales KPI — December 2026</h2><div class="r"><button type="button" id="kCfgBtn" class="ghost">Set up KPI areas &amp; people</button><button type="button" id="kPdf" class="pri">KPI PDF</button></div></div>
+  <p class="sub" id="kNote">Automatic areas come from the enquiry register for December 2026. Manual areas are scored by the super admin for this month.</p>
+  <div class="kgrid">
+    <div class="board"><h2>Overall KPI score <small>click a name for the scorecard</small></h2><div id="kRank"><div class="krow" data-k="183b2954-ccd9-4c25-90f2-1be8d5440814" tabindex="0" role="button"><span class="rk">1</span><span class="nm">Febbie Chisala</span><div class="bar"><i style="width:45.280766666666665%;background:#e8251a"></i></div><span class="sc" style="color:#e8251a">54%</span><span class="pill" style="background:#e8251a">Needs improvement</span></div><div class="krow" data-k="1bf1d452-d457-4983-98e7-7a97c3a4fe5d" tabindex="0" role="button"><span class="rk">2</span><span class="nm">Viraj Wijesinghe</span><div class="bar"><i style="width:32.870370370370374%;background:#e8251a"></i></div><span class="sc" style="color:#e8251a">39%</span><span class="pill" style="background:#e8251a">Needs improvement</span></div><div class="krow" data-k="e87731a5-2bfd-4be9-a406-03f5e832444b" tabindex="0" role="button"><span class="rk">3</span><span class="nm">Chisambisha Pole</span><div class="bar"><i style="width:27.083333333333336%;background:#e8251a"></i></div><span class="sc" style="color:#e8251a">33%</span><span class="pill" style="background:#e8251a">Needs improvement</span></div></div></div>
+    <div class="board"><h2>Performance bands</h2><div class="dn" id="kDon"><svg viewBox="0 0 200 200" role="img" aria-label="team average"><circle cx="100" cy="100" r="78" fill="none" stroke="var(--soft)" stroke-width="32"></circle><circle cx="100" cy="100" r="78" fill="none" stroke="#e8251a" stroke-width="32" stroke-dasharray="490.0884539600077 0" stroke-dashoffset="0" transform="rotate(-90 100 100)"><title>Needs improvement (&lt;60%): 3 (100%)</title></circle><text x="100" y="100" text-anchor="middle" font-size="34" font-weight="700" fill="currentColor" font-family="Inter Tight,Arial,sans-serif">42%</text><text x="100" y="124" text-anchor="middle" font-size="13" fill="currentColor" opacity=".65" font-family="Inter,Arial,sans-serif">team average</text></svg><div class="lg"><div><i style="background:#e8251a"></i><span>Needs improvement (&lt;60%)</span><b>3 · 100%</b></div></div></div></div>
+  </div>
+  <div class="reg" style="margin-top:16px"><div class="scroll"><table class="ktab" id="kTable"><thead><tr><th>#</th><th>Person</th><th title="Auto: Quotations sent">Quotations sent<br><small>10 · 15%</small></th><th title="Auto: Quotation turnaround (avg days)">Quotation turnaround<br><small>≤ 3 days · 10%</small></th><th title="Auto: Orders won">Orders won<br><small>3 · 15%</small></th><th title="Auto: Value won (ZMW)">Value won<br><small>ZMW 500,000 · 20%</small></th><th title="Auto: Win rate (%)">Win rate<br><small>40% · 10%</small></th><th title="Auto: Overdue leads (right now)">Overdue leads<br><small>≤ 0 · 5%</small></th><th title="Manual — number">Customer visits &amp; follow-ups<br><small>8 · 10%</small></th><th title="Manual — rating 1 to 5">Reports submitted on time<br><small>5 / 5 · 5%</small></th><th title="Manual — rating 1 to 5">Teamwork &amp; conduct<br><small>5 / 5 · 5%</small></th><th title="Manual — rating 1 to 5">Punctuality &amp; attendance<br><small>5 / 5 · 5%</small></th><th>Overall</th></tr></thead><tbody><tr data-k="183b2954-ccd9-4c25-90f2-1be8d5440814"><td>1</td><td><b>Febbie Chisala</b></td><td class="cell-r"><b>40%</b><small>4</small></td><td class="cell-g"><b>100%</b><small>0 days</small></td><td class="cell-a"><b>67%</b><small>2</small></td><td class="cell-r"><b>7%</b><small>ZMW 33,423</small></td><td class="cell-g"><b>120%</b><small>100%</small></td><td class="cell-g"><b>100%</b><small>0</small></td><td class="cell-r"><b>0%</b><small>0</small></td><td class="cell-r"><b>0%</b><small>0 / 5</small></td><td class="cell-g"><b>100%</b><small>5 / 5</small></td><td class="cell-g"><b>100%</b><small>5 / 5</small></td><td class="cell-r"><b>54%</b><small>Needs improvement</small></td></tr><tr data-k="1bf1d452-d457-4983-98e7-7a97c3a4fe5d"><td>2</td><td><b>Viraj Wijesinghe</b></td><td class="cell-r"><b>20%</b><small>2</small></td><td class="cell-g"><b>100%</b><small>0 days</small></td><td class="cell-r"><b>0%</b><small>0</small></td><td class="cell-r"><b>0%</b><small>ZMW 0</small></td><td class=""><b>–</b><small>–</small></td><td class="cell-g"><b>100%</b><small>0</small></td><td class="cell-r"><b>25%</b><small>2</small></td><td class="cell-g"><b>100%</b><small>5 / 5</small></td><td class="cell-g"><b>100%</b><small>5 / 5</small></td><td class="cell-g"><b>100%</b><small>5 / 5</small></td><td class="cell-r"><b>39%</b><small>Needs improvement</small></td></tr><tr data-k="e87731a5-2bfd-4be9-a406-03f5e832444b"><td>3</td><td><b>Chisambisha Pole</b></td><td class="cell-r"><b>10%</b><small>1</small></td><td class="cell-g"><b>100%</b><small>0 days</small></td><td class="cell-r"><b>0%</b><small>0</small></td><td class="cell-r"><b>0%</b><small>ZMW 0</small></td><td class=""><b>–</b><small>–</small></td><td class="cell-g"><b>100%</b><small>0</small></td><td class="cell-r"><b>38%</b><small>3</small></td><td class="cell-r"><b>20%</b><small>1 / 5</small></td><td class="cell-g"><b>100%</b><small>5 / 5</small></td><td class="cell-a"><b>60%</b><small>3 / 5</small></td><td class="cell-r"><b>33%</b><small>Needs improvement</small></td></tr></tbody></table></div><div class="note" id="kFoot">Score bands: Excellent 90%+, Good 75–89%, Fair 60–74%, Needs improvement below 60%. Areas without data (–) are left out of that person's overall score — e.g. sales areas for staff who don't handle enquiries. Click a person to enter manual scores.</div></div>
+</section>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(10,12,14,.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto;z-index:10}
+.ov.on{display:flex}
+.sheet{background:var(--sheet);width:min(1000px,100%);border-radius:10px;border-top:6px solid var(--sun);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.sh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.sh h2{font-size:24px}
+.pages{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.page{padding:4px 20px 20px}.page+.page{border-left:1px solid var(--line);background:var(--soft)}
+.page h3{font-size:15px;margin-top:16px;color:var(--mute)}
+.asb{margin-top:14px;padding:4px 12px 12px;border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:6px}
+.ab{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+@media(max-width:720px){.pages{grid-template-columns:minmax(0,1fr)}.page+.page{border-left:0;border-top:1px solid var(--line)}}
+.check{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:600;font-size:15px;color:var(--ink)}.check input{width:22px;min-height:22px}
+.who{display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--sheet)}
+.hits{display:flex;flex-direction:column;gap:4px;margin-top:6px}.hits button{text-align:left;min-height:40px}
+.sf{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
+.sf .r{display:flex;gap:10px;flex-wrap:wrap}
+.hist{font-size:13px;color:var(--mute);margin:8px 0 0;padding-left:18px;max-height:160px;overflow:auto}
+.ro input,.ro select,.ro textarea{background:transparent;border-style:dashed}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:8px;font-size:14px;z-index:20;display:none;max-width:90vw}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+ <form class="sheet" id="form" autocomplete="off">
+  <div class="sh"><h2 id="shTitle">ENQ-261208-VPY1 · Parrogate Ginneries</h2><button type="button" class="ghost" id="closeBtn" aria-label="Close">Close</button></div>
+  <div class="pages">
+   <div class="page">
+    <h3>Enquiry received</h3>
+    <div class="two">
+      <div><label for="enqDate">Enquiry received date *</label><input type="date" id="enqDate" required=""></div>
+      <div><label for="category">Type of enquiry</label><select id="category"><option>Internal Project</option><option>Internal Maintenance</option><option>Customer Project</option><option>Customer Supply</option></select></div>
+    </div>
+    <label for="customer">Customer name *</label><input id="customer" required="">
+    <label for="company">Company name</label><input id="company">
+    <div class="two">
+      <div><label for="phone">Phone number</label><input id="phone" type="tel"></div>
+      <div><label for="email">Email</label><input id="email" type="email"></div>
+    </div>
+    <label for="detail">Enquiry detail *</label><textarea id="detail" required=""></textarea>
+    <div class="asb"><label class="check"><input type="checkbox" id="assessNeed"> Site assessment needed</label>
+     <div id="assessBox" hidden=""><div class="two">
+      <div><label for="assessDate">Assessment date</label><input type="date" id="assessDate"></div>
+      <div><label for="assessTime">Time</label><input type="time" id="assessTime"></div></div>
+      <label for="assessLoc">Site location / address</label><input id="assessLoc">
+      <div class="two"><div><label for="assessBy">Who will go</label><input id="assessBy" placeholder="Names of engineers / technicians"></div>
+      <div><label for="assessStatus">Assessment status</label><select id="assessStatus"><option value="todo">To schedule</option><option value="scheduled">Scheduled</option><option value="done">Done</option></select></div></div>
+      <label for="assessNotes">Assessment notes</label><textarea id="assessNotes" style="min-height:64px" placeholder="Access, contact on site, what to measure…"></textarea>
+      <p class="sub">Planned assessments appear automatically in Activities &amp; events.</p></div></div>
+    <label>Received / logged by</label><div class="who" id="recvBy">Febbie Chisala</div>
+   </div>
+   <div class="page">
+    <h3>Quotation &amp; progress</h3>
+    <label class="check"><input type="checkbox" id="quoteSent"> Quotation made and sent to customer</label>
+    <div id="quoteBox"><div class="two">
+      <div><label for="quoteDate">Date quotation sent</label><input type="date" id="quoteDate"></div>
+      <div><label for="quoteNo">Quotation no.</label><input id="quoteNo"></div>
+    </div>
+    <label for="quoteValue">Quotation value (ZMW) *</label><input id="quoteValue" inputmode="decimal" placeholder="e.g. 185000" required=""></div>
+    <label>Person handling</label><div class="who" id="handBy">Febbie Chisala</div>
+    <div id="pickWrap"><input id="pickQ" placeholder="Reassign: type a colleague's name" aria-label="Search colleague"><div class="hits" id="hits"></div></div>
+    <label for="status">Quotation / enquiry status</label><select id="status"><option value="new">New</option><option value="eval">Quotation in Progress</option><option value="quoted">Quotation Sent</option><option value="funds">In Progress</option><option value="won">Won</option><option value="lost">Lost</option><option value="completed">Completed</option></select>
+    <label for="reason">Reason / remarks</label><textarea id="reason" placeholder="e.g. Client waiting for budget approval in Q1; lost on price to competitor…"></textarea>
+    <div class="two">
+      <div><label for="expClose">Expected closing date</label><input type="date" id="expClose"></div>
+      <div><label for="closedDate">Actual closing date</label><input type="date" id="closedDate"></div>
+    </div>
+    <label for="followUp">Next follow-up date</label><input type="date" id="followUp">
+    <label>History</label><ol class="hist" id="hist"><li>9 Dec 2026 10:05 — Febbie Chisala: Quotation value ZMW 24,545</li><li>8 Dec 2026 17:31 — Monty Silva: Details updated</li><li>8 Dec 2026 17:19 — Febbie Chisala: Enquiry logged</li></ol>
+   </div>
+  </div>
+  <div class="sf">
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="enqPdf" class="ghost">PDF</button><button type="button" id="delBtn" class="ghost" data-arm="">Delete enquiry</button></div>
+    <div class="r"><span id="roNote" class="sub" hidden="">View only — you can't change this enquiry.</span><button type="button" class="ghost" id="cancelBtn">Cancel</button><button type="submit" class="pri" id="saveBtn">Save</button></div>
+  </div>
+ </form>
+</div>
+<style>
+.imp .body{padding:4px 20px 16px}.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 14px}
+.prev{font-size:13px;margin-top:14px}.prev td,.prev th{padding:6px 8px;white-space:nowrap}
+.prog{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;margin-top:12px}.prog i{display:block;height:100%;width:0;background:var(--sun);transition:width .2s}
+.imp p{margin:10px 0 0;font-size:14px}
+</style>
+<div class="ov" id="impOv" role="dialog" aria-modal="true" aria-labelledby="impTitle">
+ <div class="sheet imp">
+  <div class="sh"><h2 id="impTitle">Import old records</h2><button type="button" class="ghost" id="impClose">Close</button></div>
+  <div class="body">
+   <p id="impInfo">Micmar_Energy_KPI_and_Reporting_Template.xlsx: 157 rows detected · 143 ready · 0 duplicates to skip · 14 rows need correction</p>
+   <div class="two"><div><label for="impBranch">Branch / source format</label><select id="impBranch"><option value="Lusaka">Lusaka — Quotation Summary</option><option value="Kitwe">Kitwe — Quotation Tracker</option></select></div><div><label for="impSheet">Worksheet</label><select id="impSheet"><option>Weekly KPI Dashboard</option><option>Visitation Plan</option><option>Quotation Tracker</option><option>Order Outstanding</option></select></div><div><label for="impHead">Heading row</label><input type="number" id="impHead" min="1"></div></div>
+   <p class="sub">Duplicate rule: matching records are skipped. Existing enquiries are never updated by this import.</p>
+   <button type="button" class="ghost" id="impHistoryBtn">View import history</button><div id="impHistory" class="sub"><div class="scroll"><table><thead><tr><th>Date</th><th>Branch</th><th>File</th><th>Rows</th><th>Imported</th><th>Skipped</th><th>Invalid</th><th>Failed</th></tr></thead><tbody><tr><td>12/8/2026, 3:57:15 PM</td><td>Lusaka</td><td>Micmar_Energy_KPI_and_Reporting_Template.xlsx</td><td>157</td><td>0</td><td>0</td><td>14</td><td>143</td></tr><tr><td>12/8/2026, 3:43:32 PM</td><td>Lusaka</td><td>Weekly Quotations Progress 2026_12_05 (1).xlsx</td><td>373</td><td>0</td><td>0</td><td>304</td><td>69</td></tr><tr><td>12/8/2026, 3:40:59 PM</td><td>Lusaka</td><td>Weekly Quotations Progress 2026_12_05 (1).xlsx</td><td>373</td><td>0</td><td>0</td><td>304</td><td>69</td></tr><tr><td>12/8/2026, 2:57:25 PM</td><td>Kitwe</td><td>Weekly Quotations Progress 2026_12_05 (1).xlsx</td><td>388</td><td>0</td><td>8</td><td>2</td><td>378</td></tr></tbody></table></div></div>
+   <p class="sub">The importer recognises the Lusaka Quotation Summary and Kitwe Quotation Tracker layouts. Review the mapped columns and validation results before importing. Matching records are skipped; existing enquiries are never overwritten.</p>
+   <div class="map" id="impMap"><div><label for="m_ref">Ref / enquiry no.</label><select id="m_ref" data-k="ref"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_enqDate">Enquiry received / submitted date</label><select id="m_enqDate" data-k="enqDate"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3" selected="">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_customer">Customer / client / contact name</label><select id="m_customer" data-k="customer"><option value="-1">— not in file —</option><option value="0" selected="">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_company">Company name</label><select id="m_company" data-k="company"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_phone">Phone number</label><select id="m_phone" data-k="phone"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_email">Email</label><select id="m_email" data-k="email"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_category">Type / industry sector</label><select id="m_category" data-k="category"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_detail">Enquiry detail / project</label><select id="m_detail" data-k="detail"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1" selected="">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_receivedByName">Received by</label><select id="m_receivedByName" data-k="receivedByName"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_quoteSent">Quotation sent (yes/no)</label><select id="m_quoteSent" data-k="quoteSent"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_quoteDate">Date quotation sent</label><select id="m_quoteDate" data-k="quoteDate"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_quoteNo">Quotation no.</label><select id="m_quoteNo" data-k="quoteNo"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_quoteValue">Quotation value / potential</label><select id="m_quoteValue" data-k="quoteValue"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2" selected="">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_handlerName">Person handling / assigned to</label><select id="m_handlerName" data-k="handlerName"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_status">Progress / status</label><select id="m_status" data-k="status"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4" selected="">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_reason">Reason / remarks</label><select id="m_reason" data-k="reason"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6" selected="">Remarks</option></select></div><div><label for="m_expClose">Expected closing date</label><select id="m_expClose" data-k="expClose"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_closedDate">Actual closing date</label><select id="m_closedDate" data-k="closedDate"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5">Follow-up Date</option><option value="6">Remarks</option></select></div><div><label for="m_followUp">Next follow-up / action date</label><select id="m_followUp" data-k="followUp"><option value="-1">— not in file —</option><option value="0">Client Name</option><option value="1">Project</option><option value="2">Quotation Value (ZMW)</option><option value="3">Date Submitted</option><option value="4">Status</option><option value="5" selected="">Follow-up Date</option><option value="6">Remarks</option></select></div></div>
+   <div class="scroll prev" id="impPrev"><table><thead><tr><th>Excel row</th><th>Customer</th><th>Project / task</th><th>Date</th><th>Value (ZMW)</th><th>Status</th><th>Validation</th></tr></thead><tbody><tr><td>3</td><td>Wilmar Industries</td><td>Quotation for festo fittings and regulators</td><td>17 Mar 2026</td><td>177678.45</td><td>Lost</td><td>Valid</td></tr><tr><td>4</td><td>Ross Breeders</td><td>Quotation for festo Tubing and nidec VSD</td><td>17 Mar 2026</td><td>14200</td><td>Lost</td><td>Valid</td></tr><tr><td>5</td><td>Salvation and Healing Ministries</td><td>Inverters and battery and Solar panels</td><td>21 Mar 2026</td><td>53340</td><td>Bought</td><td>Valid</td></tr><tr><td>6</td><td>Turaco</td><td>50kw solar system</td><td>27 Mar 2026</td><td>1076923.68</td><td>Submitted</td><td>Valid</td></tr><tr><td>7</td><td>Turaco</td><td>24 Solar Panels + vsd &amp; accessories</td><td>27 Mar 2026</td><td>105115</td><td>Submitted</td><td>Valid</td></tr><tr><td>8</td><td>Aeci Zambia</td><td>festo fitting box</td><td>25 Mar 2026</td><td>40234.5</td><td>Submitted</td><td>Valid</td></tr><tr><td>9</td><td>BornLucky MUGEREKE</td><td>3.5KW Solar system</td><td>23 Mar 2026</td><td>25577</td><td>Submitted</td><td>Valid</td></tr><tr><td>10</td><td>Ross Breeders</td><td>Sick sensor</td><td>5 Apr 2026</td><td>10324</td><td>Lost</td><td>Valid</td></tr><tr><td>11</td><td>Trident Kalumbila</td><td>Fluke 754 Meter</td><td>8 Apr 2026</td><td>310670</td><td>Submitted</td><td>Valid</td></tr><tr><td>12</td><td>Novatek Mpongwe</td><td>Tubing +motor</td><td>10 Apr 2026</td><td>53234.09</td><td>Submitted</td><td>Valid</td></tr><tr><td>13</td><td>conchitas food and events</td><td>2.5kva Generator</td><td>11 Apr 2026</td><td>5161.5</td><td>Bought</td><td>Valid</td></tr><tr><td>14</td><td>ZamGrid</td><td>Inveter+battery</td><td>17 Apr 2026</td><td>63540</td><td>Submitted</td><td>Valid</td></tr><tr><td>15</td><td>YengaTech</td><td>festo fittings and tubing</td><td>15 Apr 2026</td><td>21080</td><td>Submitted</td><td>Valid</td></tr><tr><td>16</td><td>Simba International School</td><td>solar Installation + accessories</td><td>17 Apr 2026</td><td>109498.12</td><td>Submitted</td><td>Valid</td></tr><tr><td>17</td><td>Royal Kent Lodge</td><td>Inverters, battery and accessories</td><td>14 Apr 2026</td><td>77980.84</td><td>Submitted</td><td>Valid</td></tr><tr><td>18</td><td>Dangote Cement</td><td>Strip Light</td><td>7 May 2026</td><td>17898.68</td><td>Submitted</td><td>Valid</td></tr><tr><td>19</td><td>Solar explochem</td><td>Armoured cable</td><td>5 May 2026</td><td>5600</td><td>Submitted</td><td>Valid</td></tr><tr><td>20</td><td>Nkana water</td><td>Cable 35mm 4core</td><td>8 May 2026</td><td>34400</td><td>Submitted</td><td>Valid</td></tr><tr><td>21</td><td>Maketech Engineering</td><td>Eton UPS</td><td>5 May 2026</td><td>97750</td><td>Submitted</td><td>Valid</td></tr><tr><td>22</td><td>Mr Mwila Kabwe</td><td>Solar Solution</td><td>11 May 2026</td><td>62234.76</td><td>Submitted</td><td>Valid</td></tr></tbody></table><p class="sub">Showing first 20 of 157 rows. Rows with validation errors are excluded; duplicate rows are skipped.</p></div>
+   <div class="prog" id="impProgW"><i id="impProg" style="width: 100%;"></i></div>
+   <p id="impMsg" class="sub">Completed: 0 imported · 0 duplicates skipped · 14 invalid · 143 failed.</p>
+  </div>
+  <div class="sf"><button type="button" class="ghost" id="tplBtn">Download blank template</button><div class="r"><button type="button" class="ghost" id="impCancel">Cancel</button><button type="button" class="pri" id="impGo">Import 143 valid records</button></div></div>
+ </div>
+</div>
+<style>.team .body{padding:6px 20px 20px;max-width:760px}.team ol{padding-left:20px}.team li{margin:6px 0}.team table{margin-top:8px}.team td,.team th{padding:8px 10px}</style>
+<div class="ov" id="teamOv" role="dialog" aria-modal="true" aria-labelledby="teamTitle">
+ <div class="sheet team">
+  <div class="sh"><h2 id="teamTitle">Team access</h2><button type="button" class="ghost" id="teamClose">Close</button></div>
+  <div class="body">
+   <p>Each colleague uses the register with their own Claude account, from any computer or phone. Their name is stamped automatically on everything they log or update.</p>
+   <h3 style="margin-top:16px">To add a colleague</h3>
+   <ol><li>Open this register on claude.ai and click <b>Share</b> at the top of the page.</li>
+   <li>Type the colleague's email address (they need a Claude account — on a Team plan, use their company account).</li>
+   <li>Choose their access level from the list below, then send. They open the same link and sign in.</li>
+   <li>To change someone's level or remove them, open <b>Share</b> again and change or remove that person.</li></ol>
+   <div class="scroll"><table><thead><tr><th>Level in Share menu</th><th>Role in this app</th><th>What they can do</th></tr></thead><tbody>
+    <tr><td>Owner / Editor</td><td><b>Super admin</b></td><td>See, add, change and delete any enquiry; reassign the person handling; import Excel records</td></tr>
+    <tr><td>Contributor</td><td><b>Sales staff</b></td><td>Add enquiries; update quotations and status on enquiries they logged, handle, or that nobody has taken yet; PDF reports and CSV</td></tr>
+    <tr><td>Viewer / Commenter</td><td><b>View only</b></td><td>See the register, dashboard and reports</td></tr></tbody></table></div>
+   <h3 style="margin-top:16px">People already working in the register</h3><p id="teamList" class="sub">Loading…</p>
+  </div>
+ </div>
+</div>
+<div class="ov" id="kOv" role="dialog" aria-modal="true" aria-labelledby="kdTitle">
+ <div class="sheet"><div class="sh"><h2 id="kdTitle">Chisambisha Pole — December 2026</h2><button type="button" class="ghost" id="kdClose">Close</button></div>
+  <div style="padding:8px 20px 6px"><div id="kdHead" class="sub">Overall KPI: 33% (Needs improvement)</div><div class="scroll"><table class="kdet" id="kdTable"><thead><tr><th>KPI area</th><th>How it's measured</th><th>Target</th><th>Actual</th><th>Score</th><th>Weight</th><th>Points</th></tr></thead><tbody><tr><td><b>Quotations sent</b></td><td class="sub">Auto: Quotations sent</td><td>10</td><td>1</td><td class="cell-r"><b>10%</b></td><td>15%</td><td>1.7</td></tr><tr><td><b>Quotation turnaround</b></td><td class="sub">Auto: Quotation turnaround (avg days)</td><td>≤ 3 days</td><td>0 days</td><td class="cell-g"><b>100%</b></td><td>10%</td><td>11.1</td></tr><tr><td><b>Orders won</b></td><td class="sub">Auto: Orders won</td><td>3</td><td>0</td><td class="cell-r"><b>0%</b></td><td>15%</td><td>0.0</td></tr><tr><td><b>Value won</b></td><td class="sub">Auto: Value won (ZMW)</td><td>ZMW 500,000</td><td>ZMW 0</td><td class="cell-r"><b>0%</b></td><td>20%</td><td>0.0</td></tr><tr><td><b>Win rate</b></td><td class="sub">Auto: Win rate (%)</td><td>40%</td><td>–</td><td class=""><b>–</b></td><td>10%</td><td>–</td></tr><tr><td><b>Overdue leads</b></td><td class="sub">Auto: Overdue leads (right now)</td><td>≤ 0</td><td>0</td><td class="cell-g"><b>100%</b></td><td>5%</td><td>5.6</td></tr><tr><td><b>Customer visits &amp; follow-ups</b></td><td class="sub">Manual — number</td><td>8</td><td><input type="number" step="any" min="0" data-c="c7" value="3" aria-label="Customer visits &amp; follow-ups"></td><td class="cell-r"><b>38%</b></td><td>10%</td><td>4.2</td></tr><tr><td><b>Reports submitted on time</b></td><td class="sub">Manual — rating 1 to 5</td><td>5 / 5</td><td><input type="number" step="any" min="0" max="5" data-c="c8" value="1" aria-label="Reports submitted on time"></td><td class="cell-r"><b>20%</b></td><td>5%</td><td>1.1</td></tr><tr><td><b>Teamwork &amp; conduct</b></td><td class="sub">Manual — rating 1 to 5</td><td>5 / 5</td><td><input type="number" step="any" min="0" max="5" data-c="c9" value="5" aria-label="Teamwork &amp; conduct"></td><td class="cell-g"><b>100%</b></td><td>5%</td><td>5.6</td></tr><tr><td><b>Punctuality &amp; attendance</b></td><td class="sub">Manual — rating 1 to 5</td><td>5 / 5</td><td><input type="number" step="any" min="0" max="5" data-c="c10" value="3" aria-label="Punctuality &amp; attendance"></td><td class="cell-a"><b>60%</b></td><td>5%</td><td>3.3</td></tr></tbody></table></div>
+  <label for="kdComment">Evaluator's comments</label><textarea id="kdComment" placeholder="Strengths, areas to improve, agreed actions…"></textarea><p class="sub" id="kdMeta">Last saved 9 Dec 2026 07:51 by Monty Silva</p></div>
+  <div class="sf"><span class="sub" id="kdRo"></span><div class="r"><button type="button" class="ghost" id="kdCancel">Cancel</button><button type="button" class="pri" id="kdSave">Save scores</button></div></div></div>
+</div>
+<div class="ov" id="kcOv" role="dialog" aria-modal="true" aria-labelledby="kcTitle">
+ <div class="sheet"><div class="sh"><h2 id="kcTitle">KPI areas &amp; people</h2><button type="button" class="ghost" id="kcClose">Close</button></div>
+  <div style="padding:6px 20px 10px">
+   <p class="sub">Each area is scored 0–100% against its target (up to 120% for beating a target on “higher is better” areas). The overall KPI is the weighted average. Automatic areas are calculated from the enquiry register; manual areas are entered by a super admin each month. Targets are per month — the yearly KPI multiplies count and value targets by 12.</p>
+   <div id="kcList"></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px"><button type="button" id="kcAdd">+ Add KPI area</button><span class="sub" id="kcW"></span></div>
+   <h3 style="margin-top:20px">People evaluated</h3>
+   <p class="sub">Everyone who handles enquiries is included automatically. Add other staff (for example technicians or admin staff evaluated on manual areas), or exclude someone.</p>
+   <div class="chips" id="kcPeople"></div>
+   <div style="display:flex;gap:8px;margin-top:10px;max-width:460px"><input id="kcNew" placeholder="Add a person's name"><button type="button" id="kcAddP">Add</button></div>
+  </div>
+  <div class="sf"><button type="button" class="ghost" id="kcDefaults">Load suggested areas</button><div class="r"><button type="button" class="ghost" id="kcCancel">Cancel</button><button type="button" class="pri" id="kcSave">Save set-up</button></div></div></div>
+</div>
+<div class="ov" id="aOv" role="dialog" aria-modal="true" aria-labelledby="aTitle">
+ <form class="sheet" id="aForm" autocomplete="off" style="width:min(640px,100%)">
+  <div class="sh"><h2 id="aTitle">New activity</h2><button type="button" class="ghost" id="aClose">Close</button></div>
+  <div style="padding:4px 20px 16px">
+   <label for="aName">Activity / event *</label><input id="aName" required="" placeholder="e.g. Kitwe shop inverter installation">
+   <div class="two"><div><label for="aType">Type</label><select id="aType"><option>Site assessment</option><option>Installation</option><option>Customer visit</option><option>Meeting</option><option>Event / exhibition</option><option>Training</option><option>Delivery / logistics</option><option>Leave / absence</option><option>Other</option></select></div><div><label for="aWho">People involved</label><input id="aWho" placeholder="Names"></div></div>
+   <div class="two"><div><label for="aDate">Date *</label><input type="date" id="aDate" required=""></div><div><label for="aEnd">End date (multi-day)</label><input type="date" id="aEnd"></div></div>
+   <div class="two"><div><label for="aT1">Start time</label><input type="time" id="aT1"></div><div><label for="aT2">End time</label><input type="time" id="aT2"></div></div>
+   <label for="aLoc">Location</label><input id="aLoc">
+   <label for="aNotes">Notes</label><textarea id="aNotes" style="min-height:70px"></textarea>
+   <label class="check"><input type="checkbox" id="aDone"> Completed</label>
+   <p class="sub" id="aMeta"></p>
+  </div>
+  <div class="sf"><div><button type="button" id="aDel" class="ghost" hidden="">Delete</button></div><div class="r"><span id="aRo" class="sub" hidden="">View only.</span><button type="button" class="ghost" id="aCancel">Cancel</button><button type="submit" class="pri" id="aSave">Save</button></div></div>
+ </form>
+</div>
+<button id="signOutBtn" type="button" style="position: fixed; right: 18px; top: 14px; z-index: 1000; display: block; background: rgb(255, 255, 255); border: 1px solid rgb(203, 211, 218); border-radius: 6px; padding: 7px 12px; cursor: pointer;">Sign out</button>
+<div id="authGate" style="position: fixed; inset: 0px; z-index: 9999; background: rgb(7, 27, 44); display: none; place-items: center; padding: 20px; font-family: Inter, Arial, sans-serif;">
+ <form id="authForm" style="width:min(420px,100%);background:#fff;color:#17212b;border-radius:14px;padding:28px;box-shadow:0 20px 70px #0005">
+  <div style="font-weight:800;color:#0a508b;font-size:22px;margin-bottom:4px">MICMAR ENERGY</div><h2 style="margin:0 0 8px">Enquiry Register</h2><p style="color:#687783;font-size:14px">Sign in using your company account.</p>
+  <label style="display:block;margin:18px 0 6px">Email address</label><input id="authEmail" type="email" required="" autocomplete="username" style="width:100%;padding:12px;border:1px solid #cbd3da;border-radius:7px">
+  <label style="display:block;margin:14px 0 6px">Password</label><input id="authPassword" type="password" required="" autocomplete="current-password" style="width:100%;padding:12px;border:1px solid #cbd3da;border-radius:7px">
+  <button id="authSubmit" type="submit" style="width:100%;margin-top:20px;background:#0a508b;color:#fff;border:0;border-radius:7px;padding:13px;font-weight:700;cursor:pointer">Sign in</button>
+  <p id="authMsg" style="font-size:13px;color:#a3343a;min-height:18px;margin-bottom:0"></p>
+ </form>
+</div>
+<div class="toast" id="toast" role="status" style="display: none;">KPI scores saved.</div>
+
+<script src="./Micmar Energy _ Enquiry Register_files/supabase-js@2"></script>
+<script>
+{
+const LOGO="data:image/jpeg;base64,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";
+// Values below match the CHECK constraints in the existing Supabase project.
+const STATUS=[
+ ["new","New","#6b7682"],["eval","Quotation in Progress","#2f6fde"],
+ ["quoted","Quotation Sent","#128a8a"],["funds","In Progress","#c98a00"],
+ ["won","Won","#1f9d55"],["lost","Lost","#e8251a"],["completed","Completed","#66727d"]];
+const ST=Object.fromEntries(STATUS.map(s=>[s[0],{label:s[1],color:s[2]}]));
+const CATS=["Internal Project","Internal Maintenance","Customer Project","Customer Supply"];
+const ASSESS_CATS=["Internal Project","Customer Project"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fd=s=>{if(!s)return"";const[y,m,d]=s.split("-");return +d+" "+MON[+m-1]+" "+y};
+const fdt=t=>{const d=new Date(t);return d.getDate()+" "+MON[d.getMonth()]+" "+d.getFullYear()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",4000)};
+
+let db=null,user=null,me=null,role="viewer",list=[],names={},editing=null,handler=null,dl=null;
+$("status").innerHTML=STATUS.map(s=>`<option value="${s[0]}">${esc(s[1])}</option>`).join("");
+$("fStatus").innerHTML=`<option value="">All</option><option value="open">All open</option><option value="overdue">Overdue to close</option><option value="assess_todo">Site assessment to schedule</option><option value="assess_plan">Site assessment scheduled</option>`+STATUS.map(s=>`<option value="${s[0]}">${esc(s[1])}</option>`).join("");
+$("category").innerHTML=CATS.map(c=>`<option>${esc(c)}</option>`).join("");
+const nm=id=>id?(names[id]||"Someone"):"";
+const assessTodo=e=>e.assessNeed&&e.assessStatus!=="done"&&!e.assessDate&&isOpen(e.status);
+function assessBadge(e){if(!e.assessNeed)return"";
+  if(e.assessStatus==="done")return `<div class="ab" style="background:#6b768222">Site assessed${e.assessDate?" "+esc(fd(e.assessDate)):""}</div>`;
+  if(e.assessDate)return `<div class="ab" style="background:#f3920026;color:light-dark(#8a4f00,#ffc066)">Site assessment ${esc(fd(e.assessDate))}${e.assessTime?" "+esc(e.assessTime):""}</div>`;
+  return `<div class="ab" style="background:#e8251a1f;color:var(--red)">Site assessment to schedule</div>`}
+const isOpen=s=>!["won","lost","completed"].includes(s);
+const overdue=e=>isOpen(e.status)&&e.expClose&&e.expClose<today();
+const ratio=(w,l)=>!w&&!l?"–":!l?w+" : 0":!w?"0 : "+l:(w>=l?(w/l).toFixed(1).replace(/\.0$/,"")+" : 1":"1 : "+(l/w).toFixed(1).replace(/\.0$/,""));
+const stats=rows=>{const won=rows.filter(e=>e.status==="won").length,lost=rows.filter(e=>e.status==="lost").length;
+  return{n:rows.length,open:rows.filter(e=>isOpen(e.status)).length,quoted:rows.filter(e=>e.quoteSent).length,won,lost,
+    rate:won+lost?Math.round(won*100/(won+lost))+"%":"–",ratio:ratio(won,lost),late:rows.filter(overdue).length,
+    wonVal:rows.filter(e=>e.status==="won").reduce((a,e)=>a+(parseFloat(String(e.quoteValue||"").replace(/[^0-9.]/g,""))||0),0)}};
+const canModify=e=>role==="admin"||(role==="staff"&&(!e||e.receivedBy===me||e.handledBy===me||(!e.handledBy&&!e.handlerName)));
+const hName=e=>e.handledBy?nm(e.handledBy):(e.handlerName||"");
+const rName=e=>e.receivedBy?nm(e.receivedBy):(e.receivedByName||"");
+const pkey=e=>e.handledBy||(e.handlerName?"n:"+e.handlerName.trim().toLowerCase():"");
+const plabel=(k,e)=>!k?"Unassigned":k.startsWith("n:")?e.handlerName.trim():nm(k);
+
+async function resolveNames(){
+  const ids=[...new Set(list.flatMap(e=>[e.receivedBy,e.handledBy,e.updatedBy]).concat(me).filter(Boolean))].filter(i=>!(i in names));
+  if(!ids.length||!user)return;
+  try{const ps=await user.profiles(ids);for(const i of ids)names[i]=(ps&&ps[i]&&ps[i].name)||"Someone"}catch(e){}
+}
+
+let view="month",pMonth=today().slice(0,7),pYear=today().slice(0,4);
+try{const v=localStorage.getItem("enqView");if(["month","year","all"].includes(v))view=v}catch(e){}
+const val=e=>parseFloat(String(e.quoteValue||"").replace(/[^0-9.]/g,""))||0;
+const money=v=>"ZMW "+Math.round(v).toLocaleString("en");
+const short=v=>v>=1e6?(v/1e6).toFixed(v>=1e7?0:1).replace(/\.0$/,"")+"M":v>=1e3?Math.round(v/1e3)+"k":String(Math.round(v));
+const wonOn=e=>e.closedDate||e.enqDate||"";
+const pDate=e=>e.status==="won"?wonOn(e):(e.enqDate||"");
+const MONF=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const perLabel=()=>view==="month"?MONF[+pMonth.slice(5,7)-1]+" "+pMonth.slice(0,4):view==="year"?"Year "+pYear:"All time";
+const sortRows=r=>r.sort((x,y)=>(y.enqDate||"").localeCompare(x.enqDate||"")||(y.createdAt||0)-(x.createdAt||0));
+function base(){
+  const q=$("q").value.trim().toLowerCase(),fs=$("fStatus").value,fp=$("fPerson").value;
+  return list.filter(e=>{
+    if(fs==="open"?!isOpen(e.status):fs==="overdue"?!overdue(e):fs==="assess_todo"?!assessTodo(e):fs==="assess_plan"?!(e.assessNeed&&e.assessDate&&e.assessStatus!=="done"):fs&&e.status!==fs)return false;
+    if(fp&&pkey(e)!==fp)return false;
+    if(q&&![e.ref,e.customer,e.company,e.phone,e.email,e.detail,e.quoteNo,e.reason,hName(e),rName(e)].join(" ").toLowerCase().includes(q))return false;
+    return true});
+}
+// Monthly view: won jobs leave the month and are accumulated in the year record.
+function split(){
+  const b=base();
+  if($("fStatus").value.startsWith("assess"))return{b,rows:sortRows(b.slice()),won:[]}; // assessment lists ignore the period
+  if(view==="month")return{b,rows:sortRows(b.filter(e=>e.status!=="won"&&(e.enqDate||"").startsWith(pMonth))),won:sortRows(b.filter(e=>e.status==="won"&&wonOn(e).startsWith(pMonth)))};
+  const rows=sortRows(view==="year"?b.filter(e=>pDate(e).startsWith(pYear)):b.slice());
+  return{b,rows,won:rows.filter(e=>e.status==="won")};
+}
+const filtered=()=>split().rows;
+function kp(rows,won){
+  const lost=rows.filter(e=>e.status==="lost").length,open=rows.filter(e=>isOpen(e.status));
+  const all=view==="month"?rows.concat(won):rows,quoted=all.filter(e=>e.quoteSent);
+  return{n:all.length,open:open.length,quoted:quoted.length,quotedVal:quoted.reduce((a,e)=>a+val(e),0),pipeVal:open.reduce((a,e)=>a+val(e),0),
+    won:won.length,wonVal:won.reduce((a,e)=>a+val(e),0),lost,ratio:ratio(won.length,lost),rate:won.length+lost?Math.round(won.length*100/(won.length+lost))+"%":"–",late:rows.filter(overdue).length};
+}
+const TYPEC=["#0a508b","#f39200","#128a8a","#6b7682","#2f6fde","#c98a00","#a3343a","#1f9d55"];
+function donut(parts,big,small,track){
+  const tot=parts.reduce((a,p)=>a+p[1],0),R=78,C=2*Math.PI*R;let off=0;
+  const seg=tot?parts.filter(p=>p[1]>0).map(p=>{const L=p[1]/tot*C,g=parts.filter(q=>q[1]>0).length>1?1.5:0;
+    const c=`<circle cx="100" cy="100" r="${R}" fill="none" stroke="${p[2]}" stroke-width="32" stroke-dasharray="${Math.max(L-g,.5)} ${C-Math.max(L-g,.5)}" stroke-dashoffset="${-off}" transform="rotate(-90 100 100)"><title>${esc(p[0])}: ${p[1]} (${Math.round(p[1]*100/tot)}%)</title></circle>`;off+=L;return c}).join(""):"";
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(small)}"><circle cx="100" cy="100" r="${R}" fill="none" stroke="${track||"var(--soft)"}" stroke-width="32"/>${seg}<text x="100" y="100" text-anchor="middle" font-size="${String(big).length>6?24:34}" font-weight="700" fill="currentColor" font-family="Inter Tight,Arial,sans-serif">${esc(big)}</text><text x="100" y="124" text-anchor="middle" font-size="13" fill="currentColor" opacity=".65" font-family="Inter,Arial,sans-serif">${esc(small)}</text></svg>`;
+}
+const legend=parts=>{const tot=parts.reduce((a,p)=>a+p[1],0);return `<div class="lg">${parts.filter(p=>p[1]>0).map(p=>`<div><i style="background:${p[2]}"></i><span>${esc(p[0])}</span><b>${p[1]}${tot?" · "+Math.round(p[1]*100/tot)+"%":""}</b></div>`).join("")||"<span class='empty'>Nothing in this view yet.</span>"}</div>`};
+function monthData(b,y){
+  const d=MON.map(m=>({m,rec:0,won:0,lost:0,wv:0,cum:0})),ix=s=>{const i=+String(s).slice(5,7)-1;return i>=0&&i<12?i:-1};
+  for(const e of b){let i;
+    if((e.enqDate||"").startsWith(y)&&(i=ix(e.enqDate))>=0)d[i].rec++;
+    if(e.status==="won"&&wonOn(e).startsWith(y)&&(i=ix(wonOn(e)))>=0){d[i].won++;d[i].wv+=val(e)}
+    if((e.status==="lost")&&wonOn(e).startsWith(y)&&(i=ix(wonOn(e)))>=0)d[i].lost++}
+  let c=0;const last=y===today().slice(0,4)?+today().slice(5,7):12;d.forEach((x,i)=>{c+=x.wv;x.cum=c;x.future=i>=last});return d;
+}
+function barsSVG(W,H,d,hl,narrow){
+  const L=34,Rr=narrow?40:62,T=14,B=26,iw=W-L-Rr,ih=H-T-B,mx=Math.max(1,...d.map(x=>Math.max(x.rec,x.won,x.lost)));
+  const top=mx<=4?4:Math.ceil(mx/4)*4,cmax=Math.max(1,...d.map(x=>x.cum)),gw=iw/12,bw=Math.max(3,Math.min(16,(gw-8)/3)),y=v=>T+ih-v/top*ih;
+  let o=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Monthly enquiries chart" font-family="Inter,Arial,sans-serif" font-size="12">`;
+  for(const g of [0,top/2,top])o+=`<line x1="${L}" x2="${W-Rr}" y1="${y(g)}" y2="${y(g)}" stroke="#8892" /><text x="${L-6}" y="${y(g)+4}" text-anchor="end" fill="currentColor" opacity=".6">${g}</text>`;
+  d.forEach((x,i)=>{const x0=L+i*gw;
+    if(i===hl)o+=`<rect x="${x0+1}" y="${T-6}" width="${gw-2}" height="${ih+6}" rx="5" fill="#f3920022"/>`;
+    const bx=x0+(gw-3*bw-4)/2;
+    [[x.rec,"#0a508b","received"],[x.won,"#1f9d55","won"],[x.lost,"#e8251a","lost"]].forEach(([v,c,t],k)=>{if(v)o+=`<rect x="${bx+k*(bw+2)}" y="${y(v)}" width="${bw}" height="${T+ih-y(v)}" rx="2" fill="${c}"><title>${x.m}: ${v} ${t}</title></rect>`});
+    o+=`<text x="${x0+gw/2}" y="${H-8}" text-anchor="middle" fill="currentColor" opacity="${i===hl?1:.65}" font-weight="${i===hl?700:400}">${narrow?x.m[0]:x.m}</text>`});
+  const pts=d.filter(x=>!x.future).map((x,i)=>[L+i*gw+gw/2,T+ih-x.cum/cmax*ih]);
+  if(pts.length&&cmax>1){o+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#f39200" stroke-width="2.5" stroke-linejoin="round"/>`;
+    pts.forEach((p,i)=>o+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#f39200"><title>${d[i].m}: ${money(d[i].cum)} won so far</title></circle>`);
+    o+=`<text x="${W-Rr+6}" y="${T+4}" fill="#c27400" font-weight="600">${short(cmax)}</text><text x="${W-Rr+6}" y="${T+ih+4}" fill="#c27400">0</text>`}
+  return o+"</svg>";
+}
+let mdata=[],mhl=-1;
+const drawMon=()=>{const f=$("monFig");const W=f.clientWidth;if(!W)return;f.innerHTML=barsSVG(W,f.clientHeight||300,mdata,mhl,W<560)};
+const monRO=new ResizeObserver(drawMon);monRO.observe($("monFig"));
+
+function render(){
+  const pm0={};for(const e of list){const k=pkey(e);if(k&&!pm0[k])pm0[k]=plabel(k,e)}const people=Object.keys(pm0).sort((a,b)=>pm0[a].localeCompare(pm0[b]));
+  const cur=$("fPerson").value;
+  $("fPerson").innerHTML=`<option value="">Everyone</option>`+people.map(p=>`<option value="${esc(p)}">${esc(pm0[p])}</option>`).join("");
+  $("fPerson").value=people.includes(cur)?cur:"";
+  const ys=[...new Set(list.map(e=>pDate(e).slice(0,4)).filter(y=>/^\d{4}$/.test(y)).concat(today().slice(0,4)))].sort().reverse();
+  $("pYear").innerHTML=ys.map(y=>`<option>${y}</option>`).join("");$("pYear").value=ys.includes(pYear)?pYear:ys[0];pYear=$("pYear").value;
+  $("pMonth").value=pMonth;$("pMonth").hidden=view!=="month";$("pYear").hidden=view!=="year";
+  for(const b of $("seg").children)b.classList.toggle("on",b.dataset.v===view);
+  const {b,rows,won}=split(),K=kp(rows,won),yr=view==="month"?pMonth.slice(0,4):view==="year"?pYear:today().slice(0,4);
+  $("perNote").textContent=view==="month"?(won.length?`${won.length} won this month (${money(K.wonVal)}) — moved out of the monthly list into the ${yr} year record.`:`Won jobs leave the monthly list and are added to the ${yr} year record.`)
+    :view==="year"?`Year record ${pYear}: every enquiry received this year, plus all orders won this year, accumulated.`:"Every enquiry ever logged.";
+  $("kpis").innerHTML=[["Enquiries",K.n,perLabel()],["Open",K.open,money(K.pipeVal)+" in play"],["Quotations sent",K.quoted,money(K.quotedVal)],
+    [view==="month"?"Won → year record":"Won (accumulated)",K.won,money(K.wonVal),"win"],["Lost / cancelled",K.lost],
+    ["Win : loss",K.ratio,"Win rate "+K.rate],["Overdue to close",K.late,"Past expected date",K.late?"hot":""],["Site assessments",b.filter(assessTodo).length,"to schedule",b.filter(assessTodo).length?"hot":""]]
+    .map(k=>`<div class="kpi ${k[3]||""}"><span>${k[0]}</span><b>${k[1]}</b>${k[2]?`<em>${esc(k[2])}</em>`:""}</div>`).join("");
+  // donuts
+  const pp=STATUS.map(s=>[s[1],(s[0]==="won"?won:rows).filter(e=>e.status===s[0]).length,s[2]]);
+  $("dStatus").innerHTML=donut(pp,K.n,"enquiries")+legend(pp);
+  const wp=[["Won",K.won,"#1f9d55"],["Lost / cancelled",K.lost,"#e8251a"],["Still open",K.open,"#2f6fde"]];
+  $("dWin").innerHTML=donut(wp,K.ratio,"win : loss")+legend(wp);
+  const all=view==="month"?rows.concat(won):rows,cs=[...new Set(CATS.concat(all.map(e=>e.category||"Other")))];
+  const tp=cs.map((c,i)=>[c,all.filter(e=>(e.category||"Other")===c).length,TYPEC[i%TYPEC.length]]).sort((a,b2)=>b2[1]-a[1]);
+  $("dType").innerHTML=donut(tp,tp.filter(t=>t[1]).length,"types")+legend(tp);
+  // month by month for the year
+  mdata=monthData(b,yr);mhl=view==="month"?+pMonth.slice(5,7)-1:-1;$("monTitle").textContent=`${yr} month by month`;drawMon();
+  // person board
+  const by={},lab={};for(const e of all){const k=pkey(e);lab[k]=lab[k]||plabel(k,e);(by[k]=by[k]||{w:0,o:0,l:0,v:0});if(e.status==="won"){by[k].w++;by[k].v+=val(e)}else if(isOpen(e.status))by[k].o++;else by[k].l++}
+  const ks=Object.keys(by).sort((a,c)=>(by[c].w+by[c].o+by[c].l)-(by[a].w+by[a].o+by[a].l)),pm=Math.max(1,...ks.map(k=>by[k].w+by[k].o+by[k].l));
+  $("byPerson").innerHTML=ks.length?ks.map(k=>{const v=by[k],t=v.w+v.o+v.l;
+    return `<div class="brow"><span class="nm">${esc(lab[k])}</span><div class="bar" title="Won ${v.w}, open ${v.o}, lost ${v.l} — win : loss ${ratio(v.w,v.l)}"><i style="width:${v.w*100/pm}%;background:#1f9d55"></i><i style="width:${v.o*100/pm}%;background:#2f6fde"></i><i style="width:${v.l*100/pm}%;background:#e8251a"></i></div><span class="n">${t}</span><span class="v">${v.v?short(v.v):"–"}</span></div>`}).join(""):`<p class="empty">Nobody assigned yet.</p>`;
+  // value bars by status
+  const vs=STATUS.map(s=>[s[1],(s[0]==="won"?won:rows).filter(e=>e.status===s[0]).reduce((a,e)=>a+val(e),0),s[2]]).filter(x=>x[1]>0),vm=Math.max(1,...vs.map(x=>x[1]));
+  $("valBox").innerHTML=vs.length?vs.map(x=>`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><span>${esc(x[0])}</span><b style="white-space:nowrap">${esc(money(x[1]))}</b></div><div class="bar"><i style="width:${x[1]*100/vm}%;background:${x[2]}"></i></div></div>`).join(""):`<p class="empty">No quotation values in this view yet.</p>`;
+  // table
+  $("rows").innerHTML=rows.map(e=>{const s=ST[e.status]||ST.new;
+    return `<tr data-id="${esc(e.id)}" tabindex="0"><td class="d">${esc(e.ref)}</td><td class="d">${esc(fd(e.enqDate))}</td>
+    <td><b>${esc(e.customer)}</b><div class="sub">${esc(e.company)}</div><div class="sub">${esc(e.phone)}${e.phone&&e.email?" · ":""}${esc(e.email)}</div></td>
+    <td>${esc((e.detail||"").slice(0,110))}${(e.detail||"").length>110?"…":""}<div class="sub">${esc(e.category)}</div>${assessBadge(e)}</td>
+    <td class="d">${e.quoteSent?esc(fd(e.quoteDate)||"Yes")+(e.quoteNo?`<div class="sub">${esc(e.quoteNo)}</div>`:"")+(val(e)?`<div><b>${esc(money(val(e)))}</b></div>`:`<div class="late">No value</div>`):"<span class='sub'>Not yet</span>"}</td>
+    <td>${esc(hName(e)||"—")}</td>
+    <td>${canModify(e)?`<select class="inl" data-id="${esc(e.id)}" aria-label="Status" style="border-left-color:${s.color}">${STATUS.map(x=>`<option value="${x[0]}"${x[0]===e.status?" selected":""}>${esc(x[1])}</option>`).join("")}</select>`:`<span class="pill" style="background:${s.color}">${esc(s.label)}</span>`}${e.reason?`<div class="sub">${esc(e.reason.slice(0,60))}</div>`:""}</td>
+    <td class="d">${e.closedDate?esc(fd(e.closedDate))+`<div class="sub">Closed</div>`:e.expClose?`<span class="${overdue(e)?"late":""}">${esc(fd(e.expClose))}</span><div class="sub">${overdue(e)?"Overdue":"Expected"}</div>`:"<span class='sub'>—</span>"}</td></tr>`}).join("");
+  $("note").textContent=!list.length?"No enquiries yet. "+(role==="viewer"?"":"Use “+ New enquiry” to log the first one."):
+    rows.length?`${rows.length} enquiries — ${perLabel()}.`+(view==="month"&&won.length?` ${won.length} won this month are kept in the year record (switch to Yearly).`:""):
+    `Nothing in ${perLabel()} with these filters.`+(view==="month"&&$("fStatus").value==="won"?" Won enquiries are kept in the year record — switch to Yearly.":"");
+  if(location.hash==="#kpi"&&role!=="viewer")renderKpi();
+  if(location.hash==="#planner")renderPlan();
+}
+function setTab(){const h=location.hash,t=h==="#kpi"&&role!=="viewer"?"kpi":h==="#planner"?"plan":"enq";$("tabKpi").hidden=role==="viewer";
+  $("pgKpi").hidden=t!=="kpi";$("pgEnq").hidden=t!=="enq";$("pgPlan").hidden=t!=="plan";$("perBar").hidden=t==="plan";
+  $("tabKpi").classList.toggle("on",t==="kpi");$("tabEnq").classList.toggle("on",t==="enq");$("tabPlan").classList.toggle("on",t==="plan");
+  if(t==="kpi")renderKpi();if(t==="plan")renderPlan()}
+window.addEventListener("hashchange",setTab);
+$("seg").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;view=b.dataset.v;try{localStorage.setItem("enqView",view)}catch(e){}render()};
+$("pMonth").oninput=()=>{if($("pMonth").value){pMonth=$("pMonth").value;render()}};
+$("pYear").oninput=()=>{pYear=$("pYear").value;render()};
+
+function setWho(el,id){el.textContent=id?nm(id)+(id===me?" (you)":""):"Not assigned — set automatically when saved"}
+
+function openSheet(e,pre){
+  editing=e||null;const f=$("form"),ok=canModify(e);
+  $("shTitle").textContent=e?(e.ref+" · "+e.customer):"New enquiry";
+  const v=(id,x)=>$(id).value=x??"";
+  v("enqDate",e?e.enqDate:today());v("category",e?e.category:CATS[0]);v("customer",e&&e.customer);v("company",e&&e.company);
+  v("phone",e&&e.phone);v("email",e&&e.email);v("detail",e&&e.detail);v("quoteDate",e&&e.quoteDate);v("quoteNo",e&&e.quoteNo);
+  v("quoteValue",e&&e.quoteValue);v("status",e?e.status:"new");v("reason",e&&e.reason);v("followUp",e&&e.followUp);v("expClose",e&&e.expClose);v("closedDate",e&&e.closedDate);
+  v("assessDate",e&&e.assessDate);v("assessTime",e&&e.assessTime);v("assessLoc",e&&e.assessLoc);v("assessBy",e&&e.assessBy);v("assessStatus",(e&&e.assessStatus)||"todo");v("assessNotes",e&&e.assessNotes);
+  $("assessNeed").checked=e?!!e.assessNeed:ASSESS_CATS.includes($("category").value);toggleAssess();
+  $("quoteSent").checked=!!(e&&e.quoteSent);
+  setWho($("recvBy"),e?e.receivedBy:me);if(e&&!e.receivedBy&&e.receivedByName)$("recvBy").textContent=e.receivedByName+" (from old records)";
+  handler=e?e.handledBy||"":me;setWho($("handBy"),handler);if(e&&!handler&&e.handlerName)$("handBy").textContent=e.handlerName+" (from old records)";
+  $("hist").innerHTML=e&&e.history?e.history.slice().reverse().map(h=>`<li>${esc(fdt(h.t))} — ${esc(nm(h.by))}: ${esc(h.msg)}</li>`).join(""):"<li>New record</li>";
+  f.classList.toggle("ro",!ok);for(const el of f.querySelectorAll("input,select,textarea"))el.disabled=!ok;
+  $("pickWrap").hidden=!(ok&&role==="admin");$("pickQ").value="";$("hits").innerHTML="";
+  $("saveBtn").hidden=!ok;$("roNote").hidden=ok;
+  $("delBtn").hidden=!(e&&role==="admin");$("enqPdf").hidden=!(e&&dl);$("delBtn").textContent="Delete enquiry";$("delBtn").dataset.arm="";
+  if(pre&&ok){if(pre.status)$("status").value=pre.status;if(pre.quote){$("quoteSent").checked=true;if(!$("quoteDate").value)$("quoteDate").value=today()}
+    if(!isOpen($("status").value)&&!$("closedDate").value)$("closedDate").value=today()}
+  toggleQuote();
+  $("ov").classList.add("on");setTimeout(()=>(pre&&ok?$("quoteValue"):ok?$("customer"):$("closeBtn")).focus(),30);
+}
+const close=()=>{$("ov").classList.remove("on");editing=null};
+$("closeBtn").onclick=close;$("cancelBtn").onclick=close;
+$("ov").addEventListener("keydown",ev=>{if(ev.key==="Escape")close()});
+function toggleAssess(){$("assessBox").hidden=!$("assessNeed").checked}
+$("assessNeed").onchange=toggleAssess;
+$("category").addEventListener("change",()=>{if(ASSESS_CATS.includes($("category").value)&&!$("assessNeed").checked){$("assessNeed").checked=true;toggleAssess()}});
+$("assessDate").addEventListener("input",()=>{if($("assessDate").value&&$("assessStatus").value==="todo")$("assessStatus").value="scheduled"});
+function toggleQuote(){const on=$("quoteSent").checked;$("quoteBox").hidden=!on;$("quoteValue").required=on}
+$("status").onchange=()=>{if(["quoted","funds"].includes($("status").value)&&!$("quoteSent").checked){$("quoteSent").checked=true;if(!$("quoteDate").value)$("quoteDate").value=today();toggleQuote();$("quoteValue").focus()}if(!isOpen($("status").value)){if(!$("closedDate").value)$("closedDate").value=today()}else $("closedDate").value=""};
+$("quoteSent").onchange=()=>{toggleQuote();if($("quoteSent").checked){if(!$("quoteDate").value)$("quoteDate").value=today();if($("status").value==="new")$("status").value="quoted"}};
+
+let st=null;
+$("pickQ").addEventListener("input",()=>{clearTimeout(st);st=setTimeout(async()=>{
+  const q=$("pickQ").value.trim();if(!user||!q){$("hits").innerHTML="";return}
+  let hits=[];try{hits=(await user.search(q))||[]}catch(e){}
+  $("hits").innerHTML=hits.slice(0,6).map(h=>`<button type="button" data-id="${esc(h.id)}">${esc(h.name||"Someone")}</button>`).join("")||"<span class='sub'>No colleague found with access to this app.</span>";
+  for(const h of hits)if(h.id)names[h.id]=h.name||names[h.id]||"Someone";
+},250)});
+$("hits").onclick=ev=>{const b=ev.target.closest("button");if(!b)return;handler=b.dataset.id;setWho($("handBy"),handler);$("hits").innerHTML="";$("pickQ").value=""};
+
+$("form").addEventListener("submit",async ev=>{
+  ev.preventDefault();if(!db)return;const e=editing;
+  const g=id=>$(id).value.trim();
+  const d={enqDate:g("enqDate"),category:g("category"),customer:g("customer"),company:g("company"),phone:g("phone"),email:g("email"),detail:g("detail"),
+    quoteSent:$("quoteSent").checked,quoteDate:g("quoteDate"),quoteNo:g("quoteNo"),quoteValue:g("quoteValue"),status:g("status"),reason:g("reason"),followUp:g("followUp"),expClose:g("expClose"),closedDate:g("closedDate"),
+    assessNeed:$("assessNeed").checked,assessDate:g("assessDate"),assessTime:g("assessTime"),assessLoc:g("assessLoc"),assessBy:g("assessBy"),assessStatus:g("assessStatus"),assessNotes:g("assessNotes")};
+  if(d.assessNeed&&d.assessDate&&d.assessStatus==="todo")d.assessStatus="scheduled";
+  if(!isOpen(d.status)&&!d.closedDate)d.closedDate=today();
+  if(isOpen(d.status))d.closedDate="";
+  if(d.quoteSent){const n=parseFloat(d.quoteValue.replace(/[^0-9.]/g,""));if(!(n>0)){toast("Enter the quotation value — it is required once a quotation is made.");$("quoteValue").focus();return}d.quoteValue=String(n)}
+  if(!handler&&!(e&&e.handlerName)&&(d.quoteSent||d.status!=="new"))handler=me;  // whoever progresses it is stamped as the handler
+  d.handledBy=handler||"";if(handler&&e&&e.handlerName)d.handlerName="";d.updatedBy=me;d.updatedAt=Date.now();
+  const msgs=[];
+  if(!e)msgs.push("Enquiry logged"+(d.assessNeed&&d.assessDate?" — site assessment planned for "+fd(d.assessDate):""));
+  else{
+    if(e.status!==d.status)msgs.push(`Progress: ${ST[e.status]?.label||e.status} → ${ST[d.status].label}`);
+    if(d.assessNeed&&d.assessDate&&(e.assessDate!==d.assessDate||e.assessTime!==d.assessTime))msgs.push("Site assessment planned for "+fd(d.assessDate)+(d.assessTime?" "+d.assessTime:""));
+    if(d.assessNeed&&d.assessStatus==="done"&&e.assessStatus!=="done")msgs.push("Site assessment done");
+    if(!e.quoteSent&&d.quoteSent)msgs.push("Quotation sent"+(d.quoteNo?" ("+d.quoteNo+")":"")+" — "+money(+d.quoteValue));
+    if((e.handledBy||"")!==d.handledBy)msgs.push("Handler set to "+nm(d.handledBy));
+    if(e.quoteSent&&d.quoteSent&&val(e)!==+d.quoteValue)msgs.push("Quotation value "+money(+d.quoteValue));
+    if(!msgs.length)msgs.push("Details updated");
+  }
+  const hist=((e&&e.history)||[]).concat(msgs.map(m=>({t:Date.now(),by:me,msg:m}))).slice(-60);
+  $("saveBtn").disabled=true;
+  try{
+    if(e){await db.collection("enquiries").doc(e.id).update({...d,history:hist})}
+    else{const dt=d.enqDate.replace(/-/g,"").slice(2);const ref="ENQ-"+dt+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+      await db.collection("enquiries").doc().set({...d,ref,receivedBy:me,createdAt:Date.now(),history:hist})}
+    close();toast("Saved.");
+  }catch(err){console.error("Supabase enquiry save failed:",err);toast("Save failed: "+(err?.message||err?.details||err?.hint||"Unknown Supabase error"))}
+  $("saveBtn").disabled=false;
+});
+
+$("delBtn").onclick=async()=>{
+  const b=$("delBtn");if(!editing)return;
+  if(!b.dataset.arm){b.dataset.arm="1";b.textContent="Tap again to delete permanently";b.classList.add("pri");return}
+  try{await db.collection("enquiries").doc(editing.id).delete();close();toast("Enquiry deleted.")}catch(e){toast("Couldn't delete.")}
+  b.classList.remove("pri");
+};
+
+$("rows").addEventListener("click",ev=>{if(ev.target.closest("select"))return;const tr=ev.target.closest("tr");if(tr)openSheet(list.find(x=>x.id===tr.dataset.id))});
+$("rows").addEventListener("change",async ev=>{
+  const sel=ev.target.closest("select.inl");if(!sel||!db)return;const e=list.find(x=>x.id===sel.dataset.id),ns=sel.value;if(!e)return;
+  if(["quoted","funds","won"].includes(ns)&&(!e.quoteSent||!val(e))){sel.value=e.status;openSheet(e,{status:ns,quote:true});toast("Enter the quotation value first.");return}
+  const now=Date.now(),up={status:ns,updatedBy:me,updatedAt:now,closedDate:isOpen(ns)?"":(e.closedDate||today())};
+  if(!e.handledBy&&!e.handlerName)up.handledBy=me;
+  up.history=(e.history||[]).concat({t:now,by:me,msg:`Progress: ${ST[e.status]?.label||e.status} → ${ST[ns].label}`}).slice(-60);
+  sel.disabled=true;
+  try{await db.collection("enquiries").doc(e.id).update(up);toast(ns==="won"?"Won! Moved from the monthly list to the "+up.closedDate.slice(0,4)+" year record.":"Status updated.")}
+  catch(err){sel.value=e.status;sel.disabled=false;toast("Couldn't update the status.")}
+});
+$("rows").addEventListener("keydown",ev=>{if(ev.target.closest("select"))return;if(ev.key==="Enter"){const tr=ev.target.closest("tr");if(tr)openSheet(list.find(x=>x.id===tr.dataset.id))}});
+$("newBtn").onclick=()=>openSheet(null);
+$("teamBtn").onclick=async()=>{$("teamOv").classList.add("on");
+  const ids=[...new Set(list.flatMap(e=>[e.receivedBy,e.handledBy,e.updatedBy]).concat(me).filter(Boolean))];await resolveNames();
+  const typed=[...new Set(list.map(e=>e.handlerName).filter(Boolean))];
+  $("teamList").textContent=ids.map(i=>nm(i)+(i===me?" (you)":"")).join(", ")+(typed.length?". Names from imported records: "+typed.join(", ")+".":".")};
+$("teamClose").onclick=()=>$("teamOv").classList.remove("on");
+for(const id of ["q","fStatus","fPerson"])$(id).addEventListener("input",render);
+
+$("exportBtn").onclick=async()=>{
+  if(!dl)return;const rows=filtered();
+  const cols=[["Ref","ref"],["Received date","enqDate"],["Type","category"],["Customer","customer"],["Company","company"],["Phone","phone"],["Email","email"],["Enquiry detail","detail"],
+    ["Received by",rName],["Quotation sent",e=>e.quoteSent?"Yes":"No"],["Quotation date","quoteDate"],["Quotation no.","quoteNo"],["Quotation value (ZMW)","quoteValue"],
+    ["Handled by",hName],["Progress",e=>ST[e.status]?.label||e.status],["Reason / remarks","reason"],["Next follow-up","followUp"],
+    ["Expected closing date","expClose"],["Actual closing date","closedDate"],["Overdue",e=>overdue(e)?"Yes":""],["Last updated",e=>e.updatedAt?fdt(e.updatedAt):""],["Updated by",e=>nm(e.updatedBy)]];
+  const cell=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const csv="﻿"+[cols.map(c=>c[0]).join(","),...rows.map(e=>cols.map(c=>cell(typeof c[1]==="function"?c[1](e):e[c[1]])).join(","))].join("\r\n");
+  try{await dl.save({filename:"Enquiry register "+perLabel()+".csv",data:csv})}catch(e){if(e&&e.code!=="declined")toast("Export isn't available here.")}
+};
+
+/* ---------- PDF report ---------- */
+let PDFL=null;
+const loadJs=src=>new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+async function loadPDF(){if(PDFL)return PDFL;
+  if(!window.jspdf)await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");
+  await loadJs("https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js");return PDFL=window.jspdf}
+const svgPng=(svg,w,h)=>new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=w*2.5;c.height=h*2.5;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.9))};im.onerror=no;
+  im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg.replace("<svg ",`<svg xmlns="http://www.w3.org/2000/svg" `))});
+const tx=v=>String(v??"").replace(/[^\x00-\xFF–—‘’“”•…€]/g,"?");
+$("reportBtn").onclick=async()=>{
+  if(!dl)return;const btn=$("reportBtn");btn.disabled=true;btn.textContent="Building PDF…";
+  try{
+  const J=await loadPDF(),{b,rows,won}=split(),K=kp(rows,won),all=view==="month"?rows.concat(won):rows;
+  const yr=view==="month"?pMonth.slice(0,4):view==="year"?pYear:today().slice(0,4);
+  const title=view==="month"?"Monthly Enquiry Report — "+perLabel():view==="year"?"Year Record "+pYear+" — Enquiries and Orders Won":"Enquiry Report — All time";
+  const fs=$("fStatus").selectedOptions[0].text;
+  const scope=[fs!=="All"?"Status: "+fs:"",$("fPerson").value?"Handled by: "+$("fPerson").selectedOptions[0].text:"",$("q").value.trim()?"Search: "+$("q").value.trim():""].filter(Boolean).join(" · ");
+  const pp=STATUS.map(s=>[s[1],(s[0]==="won"?won:rows).filter(e=>e.status===s[0]).length,s[2]]),wp=[["Won",K.won,"#1f9d55"],["Lost / cancelled",K.lost,"#e8251a"],["Still open",K.open,"#2f6fde"]];
+  const md=monthData(b,yr),hl=view==="month"?+pMonth.slice(5,7)-1:-1;
+  const sized=s=>s.replace("<svg ",'<svg width="200" height="200" ');
+  const [d1,d2,bars]=await Promise.all([svgPng(sized(donut(pp,K.n,"enquiries","#e8ecef")),200,200),svgPng(sized(donut(wp,K.ratio,"win : loss","#e8ecef")),200,200),svgPng(barsSVG(760,300,md,hl,false),760,300)]);
+  const doc=new J.jsPDF({orientation:"landscape",unit:"mm",format:"a4",compress:true}),PW=297,M=10,NAVY=[10,80,139],SUN=[243,146,0],GREY=[90,98,106],INK=[17,20,23];
+  const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  // letterhead
+  doc.addImage(LOGO,"JPEG",M,6,30,17.6);
+  doc.setFont("helvetica","bold");doc.setFontSize(16);doc.setTextColor(...NAVY);doc.text(tx(title),M+36,14);
+  doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...GREY);
+  doc.text(tx((scope?scope+"   ·   ":"")+"Prepared by "+nm(me)+" on "+fdt(Date.now())),M+36,20.5);
+  doc.setDrawColor(...SUN);doc.setLineWidth(1.2);doc.line(M,26,PW-M,26);
+  // KPI tiles
+  const kps=[["Enquiries",K.n,perLabel()],["Open",K.open,money(K.pipeVal)+" in play"],["Quotations sent",K.quoted,money(K.quotedVal)],
+    [view==="month"?"Won (to year record)":"Won (accumulated)",K.won,money(K.wonVal),[31,157,85]],["Lost / cancelled",K.lost,""],["Win : loss",K.ratio,"Win rate "+K.rate],
+    ["Overdue to close",K.late,"Past expected date",K.late?[232,37,26]:null],["Value won",money(K.wonVal),view==="month"?"this month":view==="year"?"year to date":"all time",[31,157,85]]];
+  const kw=(PW-2*M-7*3)/8;
+  kps.forEach((k,i)=>{const x=M+i*(kw+3),y=30;doc.setDrawColor(201,211,220);doc.setLineWidth(.2);doc.rect(x,y,kw,19);doc.setFillColor(...NAVY);doc.rect(x,y,kw,1.2,"F");
+    doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...GREY);doc.text(tx(k[0]),x+2.5,y+5.8);
+    doc.setFont("helvetica","bold");doc.setFontSize(String(k[1]).length>9?10:14);doc.setTextColor(...(k[3]||INK));doc.text(tx(k[1]),x+2.5,y+12.5);
+    doc.setFont("helvetica","normal");doc.setFontSize(6.8);doc.setTextColor(...GREY);doc.text(tx(k[2]),x+2.5,y+16.8)});
+  let y=53;
+  if(view==="month"){doc.setFillColor(255,244,226);doc.rect(M,y,PW-2*M,8,"F");doc.setFillColor(...SUN);doc.rect(M,y,1.5,8,"F");doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(...INK);
+    doc.text(tx(`${won.length} won this month (${money(K.wonVal)}) — removed from this monthly report and accumulated in the ${yr} year record.`),M+4,y+5.3);y+=11}
+  // charts
+  const dblock=(img,label,parts,x,yy)=>{doc.setDrawColor(221,227,232);doc.setLineWidth(.25);doc.rect(x,yy,112,49);doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.setTextColor(...NAVY);doc.text(label,x+3,yy+6);
+    doc.addImage(img,"JPEG",x+3,yy+8,39,39,undefined,"FAST");const tot=parts.reduce((a,p)=>a+p[1],0);let ly=yy+12;doc.setFont("helvetica","normal");doc.setFontSize(8);
+    for(const p of parts.filter(p=>p[1]>0)){doc.setFillColor(...hex(p[2]));doc.rect(x+46,ly-2.4,2.8,2.8,"F");doc.setTextColor(...INK);doc.text(tx(`${p[0]}: ${p[1]} (${Math.round(p[1]*100/tot)}%)`),x+50.5,ly);ly+=4.6}
+    if(!tot){doc.setTextColor(...GREY);doc.text("No data in this period",x+46,ly)}};
+  dblock(d1,"Status mix",pp,M,y);dblock(d2,"Win / loss",wp,M,y+52);
+  const bx=M+116,bw=PW-M-bx;doc.setDrawColor(221,227,232);doc.rect(bx,y,bw,101);doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.setTextColor(...NAVY);doc.text(tx(yr+" month by month"),bx+3,y+6);
+  doc.addImage(bars,"JPEG",bx+3,y+9,bw-6,(bw-6)*300/760,undefined,"FAST");
+  let lx=bx+5;const ly=y+9+(bw-6)*300/760+6;doc.setFont("helvetica","normal");doc.setFontSize(7.5);
+  for(const[c,t]of [["#0a508b","Received"],["#1f9d55","Won"],["#e8251a","Lost / cancelled"],["#f39200","Won value accumulated (ZMW, right scale)"]]){doc.setFillColor(...hex(c));doc.rect(lx,ly-2.4,2.8,2.8,"F");doc.setTextColor(...GREY);doc.text(t,lx+4,ly);lx+=doc.getTextWidth(t)+10}
+  const vs=STATUS.map(s=>[s[1],(s[0]==="won"?won:rows).filter(e=>e.status===s[0]).reduce((a,e)=>a+val(e),0)]).filter(x=>x[1]>0);
+  if(vs.length){doc.setFontSize(7.5);doc.setTextColor(...INK);doc.text(tx("Quotation value — "+vs.map(v=>v[0].split(" ")[0]+" "+short(v[1])).join("   ·   ")),bx+5,ly+6)}
+  // tables
+  doc.addPage();let ty=null;
+  const sec=(t,head,body,colStyles)=>{let sy=ty===null?M:ty+9;if(sy>175){doc.addPage();sy=M}
+    doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...NAVY);doc.text(tx(t),M,sy+5);
+    doc.autoTable({startY:sy+8,head:[head.map(tx)],body:body.length?body.map(r=>r.map(tx)):[[{content:"None",colSpan:head.length}]],theme:"grid",
+      margin:{left:M,right:M,top:12,bottom:14},styles:{fontSize:8,cellPadding:1.6,overflow:"linebreak",lineColor:[195,202,209],lineWidth:.15,textColor:INK},
+      headStyles:{fillColor:NAVY,textColor:255,fontStyle:"bold"},alternateRowStyles:{fillColor:[245,247,249]},columnStyles:colStyles||{}});
+    ty=doc.lastAutoTable.finalY};
+  const ppl={},pl={};for(const e of all){const k=pkey(e);pl[k]=pl[k]||plabel(k,e);(ppl[k]=ppl[k]||[]).push(e)}
+  sec("Performance by person handling",["Person","Enquiries","Quoted","Won","Lost","Open","Win : loss","Win rate","Overdue","Value won"],
+    Object.keys(ppl).map(k=>{const r=ppl[k],w=r.filter(e=>e.status==="won"),l=r.filter(e=>e.status==="lost").length;
+      return[pl[k],r.length,r.filter(e=>e.quoteSent).length,w.length,l,r.filter(e=>isOpen(e.status)).length,ratio(w.length,l),w.length+l?Math.round(w.length*100/(w.length+l))+"%":"–",r.filter(overdue).length,money(w.reduce((a,e)=>a+val(e),0))]}).sort((x,z)=>z[1]-x[1]));
+  if(view!=="month"){
+    sec("Orders won — accumulated "+yr,["Month","Received","Won","Lost","Value won","Accumulated value"],md.filter(x=>!x.future||x.rec||x.won).map(x=>[x.m+" "+yr,x.rec,x.won,x.lost,money(x.wv),money(x.cum)]));
+    sec("Won jobs",["Ref","Customer / company","Date won","Quotation no.","Value","Handled by"],won.map(e=>[e.ref,e.customer+(e.company?" — "+e.company:""),fd(wonOn(e)),e.quoteNo||"",money(val(e)),hName(e)]));
+  }
+  sec("Pipeline by status",["Status","Count","Quotation value"],STATUS.filter(s=>view!=="month"||s[0]!=="won").map(s=>{const r=rows.filter(e=>e.status===s[0]);return[s[1],r.length,money(r.reduce((a,e)=>a+val(e),0))]}));
+  sec("Overdue — past expected closing date",["Ref","Customer","Company","Handled by","Status","Expected close","Value","Remarks"],
+    rows.filter(overdue).map(e=>[e.ref,e.customer,e.company,hName(e),ST[e.status]?.label,fd(e.expClose),val(e)?money(val(e)):"",e.reason]));
+  sec(view==="month"?"Enquiries this month (won jobs excluded)":"Enquiry list",["Ref","Received","Customer / company","Contact","Enquiry","Quotation","Handled by","Status","Closing"],
+    rows.map(e=>[e.ref,fd(e.enqDate),e.customer+(e.company?"\n"+e.company:""),[e.phone,e.email].filter(Boolean).join("\n"),e.detail,e.quoteSent?[fd(e.quoteDate),e.quoteNo,val(e)?money(val(e)):""].filter(Boolean).join("\n"):"Not sent",hName(e),(ST[e.status]?.label||"")+(e.reason?"\n"+e.reason:""),e.closedDate?"Closed "+fd(e.closedDate):e.expClose?"Exp. "+fd(e.expClose)+(overdue(e)?" (overdue)":""):""]),
+    {0:{cellWidth:24},1:{cellWidth:20},4:{cellWidth:62},5:{cellWidth:30},8:{cellWidth:26}});
+  // footer on every page
+  const n=doc.getNumberOfPages();for(let p=1;p<=n;p++){doc.setPage(p);doc.setDrawColor(...SUN);doc.setLineWidth(.5);doc.line(M,201,PW-M,201);doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...GREY);
+    doc.text(tx("Micmar Energy · Enquiry Register · "+title),M,205);doc.text(`Page ${p} of ${n}`,PW-M,205,{align:"right"})}
+  const fname=(view==="month"?"Monthly enquiry report ":view==="year"?"Year record ":"Enquiry report ")+perLabel().replace("Year ","")+".pdf";
+  await dl.save({filename:fname,data:doc.output("blob")});
+  }catch(e){if(!(e&&e.code==="declined"))toast(e&&e.code?"PDF download isn't available here.":"Couldn't build the PDF — check your connection and try again.")}
+  btn.disabled=false;btn.textContent="PDF report";
+};
+
+/* ---------- shared PDF helpers ---------- */
+const P_NAVY=[10,80,139],P_SUN=[243,146,0],P_GREY=[90,98,106],P_INK=[17,20,23];
+function pdfStart(J,title,orient){const doc=new J.jsPDF({orientation:orient||"landscape",unit:"mm",format:"a4",compress:true}),PW=doc.internal.pageSize.getWidth(),M=10;
+  doc.addImage(LOGO,"JPEG",M,6,30,17.6);doc.setFont("helvetica","bold");doc.setFontSize(orient==="portrait"?14:16);doc.setTextColor(...P_NAVY);doc.text(tx(title),M+36,14,{maxWidth:PW-M-46});
+  doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...P_GREY);doc.text(tx("Prepared by "+nm(me)+" on "+fdt(Date.now())),M+36,20.5);
+  doc.setDrawColor(...P_SUN);doc.setLineWidth(1.2);doc.line(M,26,PW-M,26);return doc}
+function pdfTable(doc,sy,t,head,body,opt){const M=10;if(sy>doc.internal.pageSize.getHeight()-35){doc.addPage();sy=M+5}
+  if(t){doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...P_NAVY);doc.text(tx(t),M,sy)}
+  doc.autoTable(Object.assign({startY:sy+3,head:head?[head.map(tx)]:undefined,body:body.length?body.map(r=>r.map(c=>typeof c==="object"&&c?c:tx(c))):[[{content:"None",colSpan:(head||[1]).length}]],theme:"grid",
+    margin:{left:M,right:M,top:12,bottom:14},styles:{fontSize:8.5,cellPadding:1.8,overflow:"linebreak",lineColor:[195,202,209],lineWidth:.15,textColor:P_INK},
+    headStyles:{fillColor:P_NAVY,textColor:255,fontStyle:"bold"},alternateRowStyles:{fillColor:[245,247,249]}},opt||{}));return doc.lastAutoTable.finalY+9}
+async function pdfFinish(doc,title,fname){const n=doc.getNumberOfPages(),PW=doc.internal.pageSize.getWidth(),PH=doc.internal.pageSize.getHeight(),M=10;
+  for(let p=1;p<=n;p++){doc.setPage(p);doc.setDrawColor(...P_SUN);doc.setLineWidth(.5);doc.line(M,PH-9,PW-M,PH-9);doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...P_GREY);
+    doc.text(tx("Micmar Energy · "+title),M,PH-5);doc.text(`Page ${p} of ${n}`,PW-M,PH-5,{align:"right"})}
+  await dl.save({filename:fname,data:doc.output("blob")})}
+async function pdfRun(btn,fn){if(!dl)return;const t=btn.textContent;btn.disabled=true;btn.textContent="Building PDF…";
+  try{await fn(await loadPDF())}catch(e){if(!(e&&e.code==="declined"))toast(e&&e.code?"PDF download isn't available here.":"Couldn't build the PDF — check your connection and try again.")}
+  btn.disabled=false;btn.textContent=t}
+// Activities month PDF
+$("calPdf").onclick=()=>pdfRun($("calPdf"),async J=>{
+  const title="Activities & Events — "+MONF[calM]+" "+calY+($("calType").value?" ("+$("calType").value+")":"");
+  const from=dkey(new Date(calY,calM,1)),to=dkey(new Date(calY,calM+1,0)),its=items(),m=byDay(its,from,to),days=Object.keys(m).sort();
+  const doc=pdfStart(J,title);let y=34;
+  const cnt={};for(const x of its)if(x.date<=to&&(x.endDate||x.date)>=from)cnt[x.type]=(cnt[x.type]||0)+1;
+  y=pdfTable(doc,y,"Summary",["Type","Activities this month"],ATYPES.filter(t=>cnt[t[0]]).map(t=>[{content:tx(t[0]),styles:{textColor:t[1].match(/\w\w/g).map(h=>parseInt(h,16)),fontStyle:"bold"}},cnt[t[0]]]),{tableWidth:110});
+  const rows=[];for(const k of days)for(const x of m[k])rows.push([["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)).getDay()]+" "+fd(k),(x.time||"All day")+(x.endTime?"–"+x.endTime:""),x.title,{content:tx(x.type),styles:{textColor:x.color.match(/\w\w/g).map(h=>parseInt(h,16)),fontStyle:"bold"}},x.location||"",x.people||"",x.done?"Done":"Planned",x.notes||""]);
+  y=pdfTable(doc,y,"Schedule",["Date","Time","Activity","Type","Location","People","Status","Notes"],rows,{columnStyles:{0:{cellWidth:26},1:{cellWidth:20},2:{cellWidth:55},7:{cellWidth:55}}});
+  const todo=list.filter(assessTodo);
+  pdfTable(doc,y,"Site assessments still to schedule",["Ref","Customer / company","Type","Received","Handled by","Location"],todo.map(e=>[e.ref,e.customer+(e.company?" — "+e.company:""),e.category,fd(e.enqDate),hName(e),e.assessLoc||""]));
+  await pdfFinish(doc,title,"Activities "+MONF[calM]+" "+calY+".pdf")});
+// Single enquiry record PDF
+$("enqPdf").onclick=()=>pdfRun($("enqPdf"),async J=>{const e=editing;if(!e)return;
+  const title="Enquiry Record — "+e.ref,doc=pdfStart(J,title,"portrait");let y=34;
+  const kv=(t,r)=>{y=pdfTable(doc,y,t,null,r.filter(x=>x[1]!==""&&x[1]!=null),{columnStyles:{0:{cellWidth:52,fontStyle:"bold",fillColor:[238,241,243]}},alternateRowStyles:{}})};
+  kv("Customer and enquiry",[["Reference",e.ref],["Enquiry received",fd(e.enqDate)],["Received / logged by",rName(e)],["Customer",e.customer],["Company",e.company],["Phone",e.phone],["Email",e.email],["Type of enquiry",e.category],["Enquiry detail",e.detail]]);
+  if(e.assessNeed)kv("Site assessment",[["Status",{todo:"To schedule",scheduled:"Scheduled",done:"Done"}[e.assessStatus]||"To schedule"],["Date and time",e.assessDate?fd(e.assessDate)+(e.assessTime?" at "+e.assessTime:""):"Not yet planned"],["Site location",e.assessLoc],["Who will go",e.assessBy],["Notes",e.assessNotes]]);
+  kv("Quotation and progress",[["Quotation sent",e.quoteSent?"Yes":"No"],["Date sent",fd(e.quoteDate)],["Quotation no.",e.quoteNo],["Quotation value",val(e)?money(val(e)):""],["Person handling",hName(e)],["Status",ST[e.status]?.label||e.status],["Reason / remarks",e.reason],["Expected closing date",fd(e.expClose)],["Actual closing date",fd(e.closedDate)],["Next follow-up",fd(e.followUp)]]);
+  pdfTable(doc,y,"History",["When","Who","What"],(e.history||[]).map(h=>[fdt(h.t),nm(h.by),h.msg]),{columnStyles:{0:{cellWidth:38},1:{cellWidth:38}}});
+  await pdfFinish(doc,title,"Enquiry "+e.ref+".pdf")});
+
+/* ---------- Activities & events organizer ---------- */
+const ATYPES=[["Site assessment","#f39200"],["Installation","#0a508b"],["Customer visit","#128a8a"],["Meeting","#2f6fde"],["Event / exhibition","#a3343a"],["Training","#8a6d3b"],["Delivery / logistics","#1f9d55"],["Leave / absence","#6b7682"],["Other","#3d4650"]];
+const ACOL=Object.fromEntries(ATYPES);
+let acts=[],calY=+today().slice(0,4),calM=+today().slice(5,7)-1,aEdit=null;
+$("aType").innerHTML=ATYPES.map(t=>`<option>${esc(t[0])}</option>`).join("");
+$("calType").innerHTML+=ATYPES.map(t=>`<option>${esc(t[0])}</option>`).join("");
+$("calLegend").innerHTML=ATYPES.map(t=>`<span><i style="background:${t[1]}"></i>${esc(t[0])}</span>`).join("");
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const addDays=(s,n)=>{const d=new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)+n);return dkey(d)};
+function items(){
+  const out=acts.map(a=>({...a,kind:"act",color:ACOL[a.type]||"#3d4650"}));
+  for(const e of list)if(e.assessNeed&&e.assessDate)out.push({kind:"enq",id:e.id,title:"Site assessment — "+(e.company||e.customer),type:"Site assessment",date:e.assessDate,time:e.assessTime||"",
+    location:e.assessLoc||"",people:e.assessBy||hName(e),done:e.assessStatus==="done",color:ACOL["Site assessment"],notes:e.ref+" · "+(e.detail||"").slice(0,80)});
+  const f=$("calType").value;return f?out.filter(x=>x.type===f):out;
+}
+function byDay(its,from,to){const m={};for(const x of its){if(!x.date)continue;let d=x.date,end=x.endDate&&x.endDate>d?x.endDate:d,n=0;
+  while(d<=end&&n<62){if(d>=from&&d<=to)(m[d]=m[d]||[]).push(x);d=addDays(d,1);n++}}
+  for(const k in m)m[k].sort((a,b)=>(a.time||"99").localeCompare(b.time||"99"));return m}
+const canAct=a=>role==="admin"||(role==="staff"&&(!a||a.createdBy===me));
+function renderPlan(){
+  $("calTitle").textContent=MONF[calM]+" "+calY;$("actNew").hidden=role==="viewer";$("calPdf").hidden=!dl;
+  const first=new Date(calY,calM,1),start=new Date(calY,calM,1-((first.getDay()+6)%7)),cells=[];
+  for(let i=0;i<42;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);cells.push(d);if(i>=34&&i%7===6&&d.getMonth()!==calM)break}
+  const its=items(),m=byDay(its,dkey(cells[0]),dkey(cells[cells.length-1])),td=today();
+  $("calGrid").innerHTML=cells.map(d=>{const k=dkey(d),ev=m[k]||[],we=d.getDay()===0||d.getDay()===6;
+    return `<div class="day${d.getMonth()!==calM?" out":""}${k===td?" today":""}${we?" we":""}" data-d="${k}"><span class="n">${d.getDate()}</span>${ev.slice(0,3).map(x=>`<button type="button" class="ch${x.done?" done":""}" style="background:${x.color}" data-kind="${x.kind}" data-id="${esc(x.id)}" title="${esc((x.time?x.time+" ":"")+x.title+(x.people?" — "+x.people:""))}">${esc((x.time?x.time+" ":"")+x.title)}</button>`).join("")}${ev.length>3?`<span class="more">+${ev.length-3} more</span>`:""}</div>`}).join("");
+  const end=addDays(td,20),am=byDay(its,td,end),days=Object.keys(am).sort();
+  $("agenda").innerHTML=days.length?days.map(k=>`<div class="ag-d">${k===td?"Today · ":k===addDays(td,1)?"Tomorrow · ":""}${["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][new Date(+k.slice(0,4),+k.slice(5,7)-1,+k.slice(8,10)).getDay()]} ${esc(fd(k))}</div>`+am[k].map(x=>
+    `<div class="ag" style="border-left-color:${x.color}" data-kind="${x.kind}" data-id="${esc(x.id)}" tabindex="0" role="button"><span class="t">${esc(x.time||"All day")}</span><div><b${x.done?' style="text-decoration:line-through"':""}>${esc(x.title)}</b><small>${esc([x.type,x.location,x.people].filter(Boolean).join(" · "))}</small></div></div>`).join("")).join(""):`<p class="empty">Nothing planned in the next three weeks.</p>`;
+}
+function openAct(a,date){
+  aEdit=a||null;const ok=canAct(a);
+  $("aTitle").textContent=a?a.title:"New activity";
+  const v=(id,x)=>$(id).value=x??"";v("aName",a&&a.title);v("aType",a?a.type:"Meeting");v("aWho",a?a.people:nm(me));v("aDate",a?a.date:(date||today()));v("aEnd",a&&a.endDate);
+  v("aT1",a&&a.time);v("aT2",a&&a.endTime);v("aLoc",a&&a.location);v("aNotes",a&&a.notes);$("aDone").checked=!!(a&&a.done);
+  for(const el of $("aForm").querySelectorAll("input,select,textarea"))el.disabled=!ok;$("aForm").classList.toggle("ro",!ok);
+  $("aSave").hidden=!ok;$("aRo").hidden=ok;$("aDel").hidden=!(a&&ok);$("aDel").dataset.arm="";$("aDel").textContent="Delete";
+  $("aMeta").textContent=a?`Added by ${nm(a.createdBy)}${a.updatedAt?" · last changed "+fdt(a.updatedAt)+" by "+nm(a.updatedBy):""}`:"";
+  $("aOv").classList.add("on");setTimeout(()=>(ok?$("aName"):$("aClose")).focus(),30);
+}
+const aClose=()=>$("aOv").classList.remove("on");$("aClose").onclick=aClose;$("aCancel").onclick=aClose;
+$("aOv").addEventListener("keydown",ev=>{if(ev.key==="Escape")aClose()});
+function pick(ev){const c=ev.target.closest("[data-kind]");if(!c)return false;ev.stopPropagation();
+  if(c.dataset.kind==="enq"){const e=list.find(x=>x.id===c.dataset.id);if(e)openSheet(e)}else{const a=acts.find(x=>x.id===c.dataset.id);if(a)openAct(a)}return true}
+$("calGrid").addEventListener("click",ev=>{if(pick(ev))return;const d=ev.target.closest(".day");if(d&&role!=="viewer")openAct(null,d.dataset.d)});
+$("agenda").addEventListener("click",pick);$("agenda").addEventListener("keydown",ev=>{if(ev.key==="Enter")pick(ev)});
+$("calPrev").onclick=()=>{calM--;if(calM<0){calM=11;calY--}renderPlan()};$("calNext").onclick=()=>{calM++;if(calM>11){calM=0;calY++}renderPlan()};
+$("calToday").onclick=()=>{calY=+today().slice(0,4);calM=+today().slice(5,7)-1;renderPlan()};$("calType").onchange=renderPlan;
+$("actNew").onclick=()=>openAct(null);
+$("aForm").addEventListener("submit",async ev=>{ev.preventDefault();if(!db)return;const g=id=>$(id).value.trim();
+  const d={title:g("aName"),type:g("aType"),people:g("aWho"),date:g("aDate"),endDate:g("aEnd")>g("aDate")?g("aEnd"):"",time:g("aT1"),endTime:g("aT2"),location:g("aLoc"),notes:g("aNotes"),done:$("aDone").checked,updatedBy:me,updatedAt:Date.now()};
+  $("aSave").disabled=true;
+  try{if(aEdit)await db.collection("activities").doc(aEdit.id).update(d);else await db.collection("activities").doc().set({...d,createdBy:me,createdAt:Date.now()});aClose();toast("Activity saved — everyone can see it.")}
+  catch(e){toast("Couldn't save the activity.")}$("aSave").disabled=false});
+$("aDel").onclick=async()=>{const b=$("aDel");if(!aEdit)return;if(!b.dataset.arm){b.dataset.arm="1";b.textContent="Tap again to delete";b.classList.add("pri");return}
+  try{await db.collection("activities").doc(aEdit.id).delete();aClose();toast("Activity deleted.")}catch(e){toast("Couldn't delete.")}b.classList.remove("pri")};
+
+/* ---------- Sales KPI ---------- */
+const AUTO={enq:["Enquiries handled","count",1],quotes:["Quotations sent","count",1],turn:["Quotation turnaround (avg days)","days",0],
+  won:["Orders won","count",1],wonv:["Value won (ZMW)","money",1],winr:["Win rate (%)","pct",0],late:["Overdue leads (right now)","count",0]};
+const MANUAL={m_num:["Manual — number",1],m_rate:["Manual — rating 1 to 5",0],m_pct:["Manual — percentage",0]};
+const SRC=Object.assign({},...Object.entries(AUTO).map(([k,v])=>({[k]:"Auto: "+v[0]})),...Object.entries(MANUAL).map(([k,v])=>({[k]:v[0]})));
+const DEFAULT_CRIT=[
+ {id:"c1",name:"Quotations sent",src:"quotes",target:10,weight:15,better:"higher"},{id:"c2",name:"Quotation turnaround",src:"turn",target:3,weight:10,better:"lower"},
+ {id:"c3",name:"Orders won",src:"won",target:3,weight:15,better:"higher"},{id:"c4",name:"Value won",src:"wonv",target:500000,weight:20,better:"higher"},
+ {id:"c5",name:"Win rate",src:"winr",target:40,weight:10,better:"higher"},{id:"c6",name:"Overdue leads",src:"late",target:0,weight:5,better:"lower"},
+ {id:"c7",name:"Customer visits & follow-ups",src:"m_num",target:8,weight:10,better:"higher"},{id:"c8",name:"Reports submitted on time",src:"m_rate",target:5,weight:5,better:"higher"},
+ {id:"c9",name:"Teamwork & conduct",src:"m_rate",target:5,weight:5,better:"higher"},{id:"c10",name:"Punctuality & attendance",src:"m_rate",target:5,weight:5,better:"higher"}];
+let kcfg=null,kscores={},kcur=null,kdraft=null;
+const crit=()=>(kcfg&&Array.isArray(kcfg.criteria))?kcfg.criteria:[];
+const safeId=k=>String(k).replace(/[^A-Za-z0-9_\-.~:@+]/g,"_").slice(0,150);
+const kPeriod=()=>view==="month"?pMonth:view==="year"?pYear:null;
+const sumType=c=>c.src==="m_num"||(AUTO[c.src]&&AUTO[c.src][2]===1);
+const tgt=c=>{const t=+c.target||0;return view==="year"&&sumType(c)?t*12:t};
+const daysBetween=(a,b)=>(Date.UTC(+b.slice(0,4),+b.slice(5,7)-1,+b.slice(8,10))-Date.UTC(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8,10)))/864e5;
+function kPeople(){
+  const m={};for(const e of list){const k=pkey(e);if(k&&!m[k])m[k]=plabel(k,e)}
+  for(const n of (kcfg&&kcfg.people)||[]){const k="n:"+n.trim().toLowerCase();if(!m[k])m[k]=n.trim()}
+  const hid=new Set((kcfg&&kcfg.hidden)||[]);return Object.keys(m).filter(k=>!hid.has(k)).map(k=>({k,name:m[k]}));
+}
+function autoVal(src,k,P){
+  const mine=list.filter(e=>pkey(e)===k),inP=d=>(d||"").startsWith(P);
+  if(!mine.length)return null; // not a sales handler: sales areas don't apply
+  if(src==="enq")return mine.filter(e=>inP(e.enqDate)).length;
+  const q=mine.filter(e=>e.quoteSent&&inP(e.quoteDate||e.enqDate));
+  if(src==="quotes")return q.length;
+  if(src==="turn"){const t=q.filter(e=>e.quoteDate&&e.enqDate).map(e=>Math.max(0,daysBetween(e.enqDate,e.quoteDate)));return t.length?Math.round(t.reduce((a,x)=>a+x,0)/t.length*10)/10:null}
+  const w=mine.filter(e=>e.status==="won"&&inP(wonOn(e)));
+  if(src==="won")return w.length;if(src==="wonv")return w.reduce((a,e)=>a+val(e),0);
+  if(src==="winr"){const l=mine.filter(e=>(e.status==="lost")&&inP(wonOn(e))).length;return w.length+l?Math.round(w.length*100/(w.length+l)):null}
+  if(src==="late")return mine.filter(overdue).length;return null;
+}
+function manualVal(c,k,P){
+  if(view==="month"){const d=kscores[P+"_"+safeId(k)];const v=d&&d.values?d.values[c.id]:undefined;return v===""||v==null||isNaN(+v)?null:+v}
+  const vs=Object.values(kscores).filter(d=>d.person===k&&String(d.period).startsWith(P)&&d.values&&d.values[c.id]!==""&&d.values[c.id]!=null&&!isNaN(+d.values[c.id])).map(d=>+d.values[c.id]);
+  if(!vs.length)return null;const sum=vs.reduce((a,x)=>a+x,0);return c.src==="m_num"?sum:Math.round(sum/vs.length*10)/10;
+}
+function scoreOf(c,a){
+  if(a==null)return null;const t=tgt(c);
+  if(c.src==="m_rate")return Math.max(0,Math.min(100,a/(t||5)*100));
+  if(c.better==="lower")return a<=t?100:t>0?Math.max(0,t/a*100):Math.max(0,100-a*20);
+  return t>0?Math.min(120,a/t*100):100;
+}
+function evalPerson(k,P){
+  const rows=crit().map(c=>{const a=c.src in AUTO?autoVal(c.src,k,P):manualVal(c,k,P);const sc=scoreOf(c,a);return{c,a,sc,t:tgt(c)}});
+  const W=rows.filter(r=>r.sc!=null).reduce((x,r)=>x+(+r.c.weight||0),0);
+  const tot=W?rows.filter(r=>r.sc!=null).reduce((x,r)=>x+r.sc*(+r.c.weight||0),0)/W:null;
+  return{rows,tot,W,miss:rows.filter(r=>r.sc==null).length};
+}
+const band=v=>v==null?["Not scored","#6b7682",""]:v>=90?["Excellent","#1f9d55","cell-g"]:v>=75?["Good","#2f6fde","cell-b"]:v>=60?["Fair","#c98a00","cell-a"]:["Needs improvement","#e8251a","cell-r"];
+const fmtA=(c,a)=>a==null?"–":c.src==="wonv"?money(a):c.src==="winr"||c.src==="m_pct"?a+"%":c.src==="turn"?a+" days":c.src==="m_rate"?a+" / 5":String(a);
+const fmtT=c=>{const t=tgt(c);return (c.better==="lower"?"≤ ":"")+(c.src==="wonv"?money(t):c.src==="winr"||c.src==="m_pct"?t+"%":c.src==="turn"?t+" days":c.src==="m_rate"?t+" / 5":String(t))};
+function kpiAll(){const P=kPeriod();return kPeople().map(p=>({...p,...evalPerson(p.k,P)})).sort((a,b)=>(b.tot??-1)-(a.tot??-1))}
+function renderKpi(){
+  const P=kPeriod(),isA=role==="admin";$("kCfgBtn").hidden=!isA;$("kPdf").hidden=!dl||!P||!crit().length;
+  $("kTitle").textContent="Sales KPI — "+perLabel();
+  if(!P){$("kNote").textContent="KPI is calculated per month or per year — choose Monthly or Yearly above.";$("kRank").innerHTML=$("kDon").innerHTML=$("kTable").innerHTML=$("kFoot").textContent="";return}
+  if(!crit().length){$("kNote").textContent=isA?"No KPI areas set up yet — click “Set up KPI areas & people” to start (suggested areas are ready to load).":"The super admin hasn't set up the KPI areas yet.";$("kRank").innerHTML=$("kDon").innerHTML=$("kTable").innerHTML="";$("kFoot").textContent="";return}
+  const R=kpiAll(),cs=crit();
+  $("kNote").textContent=(view==="month"?"Automatic areas come from the enquiry register for "+perLabel()+". Manual areas are scored by the super admin for this month.":"Year "+pYear+": automatic areas over the whole year (count and value targets × 12); manual areas combine the monthly scores — numbers are added up, ratings and percentages averaged.");
+  $("kRank").innerHTML=R.length?R.map((p,i)=>{const b=band(p.tot);return `<div class="krow" data-k="${esc(p.k)}" tabindex="0" role="button"><span class="rk">${p.tot==null?"–":i+1}</span><span class="nm">${esc(p.name)}</span><div class="bar"><i style="width:${Math.min(100,(p.tot||0)/1.2)}%;background:${b[1]}"></i></div><span class="sc" style="color:${b[1]}">${p.tot==null?"–":Math.round(p.tot)+"%"}</span><span class="pill" style="background:${b[1]}">${b[0]}</span></div>`}).join(""):`<p class="empty">No people to evaluate yet.</p>`;
+  const bands=[["Excellent (90%+)","#1f9d55"],["Good (75–89%)","#2f6fde"],["Fair (60–74%)","#c98a00"],["Needs improvement (<60%)","#e8251a"],["Not scored","#6b7682"]].map((x,i)=>[x[0],R.filter(p=>["Excellent","Good","Fair","Needs improvement","Not scored"][i]===band(p.tot)[0]).length,x[1]]);
+  const sc=R.filter(p=>p.tot!=null);$("kDon").innerHTML=donut(bands,sc.length?Math.round(sc.reduce((a,p)=>a+p.tot,0)/sc.length)+"%":"–","team average")+legend(bands);
+  $("kTable").innerHTML=`<thead><tr><th>#</th><th>Person</th>${cs.map(c=>`<th title="${esc(SRC[c.src]||"")}">${esc(c.name)}<br><small>${esc(fmtT(c))} · ${+c.weight||0}%</small></th>`).join("")}<th>Overall</th></tr></thead><tbody>${R.map((p,i)=>`<tr data-k="${esc(p.k)}"><td>${p.tot==null?"–":i+1}</td><td><b>${esc(p.name)}</b></td>${p.rows.map(r=>`<td class="${band(r.sc)[2]}"><b>${r.sc==null?"–":Math.round(r.sc)+"%"}</b><small>${esc(fmtA(r.c,r.a))}</small></td>`).join("")}<td class="${band(p.tot)[2]}"><b>${p.tot==null?"–":Math.round(p.tot)+"%"}</b><small>${band(p.tot)[0]}</small></td></tr>`).join("")}</tbody>`;
+  $("kFoot").textContent="Score bands: Excellent 90%+, Good 75–89%, Fair 60–74%, Needs improvement below 60%. Areas without data (–) are left out of that person's overall score — e.g. sales areas for staff who don't handle enquiries."+(isA&&view==="month"?" Click a person to enter manual scores.":"");
+}
+function openKpi(k){
+  const P=kPeriod();if(!P)return;const p=kpiAll().find(x=>x.k===k);if(!p)return;kcur=p;
+  const edit=role==="admin"&&view==="month",d=kscores[P+"_"+safeId(k)]||{};
+  $("kdTitle").textContent=p.name+" — "+perLabel();
+  $("kdHead").textContent=`Overall KPI: ${p.tot==null?"not scored yet":Math.round(p.tot)+"% ("+band(p.tot)[0]+")"}`;
+  $("kdTable").innerHTML=`<thead><tr><th>KPI area</th><th>How it's measured</th><th>Target</th><th>Actual</th><th>Score</th><th>Weight</th><th>Points</th></tr></thead><tbody>${p.rows.map(r=>{const man=!(r.c.src in AUTO);
+    const inp=man&&edit?`<input type="number" step="any" min="0" ${r.c.src==="m_rate"?'max="5"':""} data-c="${esc(r.c.id)}" value="${esc(d.values&&d.values[r.c.id]!=null?d.values[r.c.id]:"")}" aria-label="${esc(r.c.name)}">`:esc(fmtA(r.c,r.a));
+    return `<tr><td><b>${esc(r.c.name)}</b></td><td class="sub">${esc(SRC[r.c.src]||"")}</td><td>${esc(fmtT(r.c))}</td><td>${inp}</td><td class="${band(r.sc)[2]}"><b>${r.sc==null?"–":Math.round(r.sc)+"%"}</b></td><td>${+r.c.weight||0}%</td><td>${r.sc==null||!p.W?"–":(r.sc*(+r.c.weight||0)/p.W).toFixed(1)}</td></tr>`}).join("")}</tbody>`;
+  $("kdComment").value=view==="month"?(d.comment||""):Object.values(kscores).filter(x=>x.person===k&&String(x.period).startsWith(P)&&x.comment).map(x=>MONF[+x.period.slice(5,7)-1]+": "+x.comment).join("\n");
+  $("kdComment").disabled=!edit;$("kdSave").hidden=!edit;
+  $("kdRo").textContent=edit?"":role==="admin"?"Manual scores are entered month by month — switch to Monthly to edit.":"Only a super admin can enter manual scores.";
+  $("kdMeta").textContent=d.updatedAt?`Last saved ${fdt(d.updatedAt)} by ${nm(d.updatedBy)}`:"";
+  $("kOv").classList.add("on");
+}
+$("kRank").addEventListener("click",ev=>{const r=ev.target.closest("[data-k]");if(r)openKpi(r.dataset.k)});
+$("kRank").addEventListener("keydown",ev=>{if(ev.key==="Enter"){const r=ev.target.closest("[data-k]");if(r)openKpi(r.dataset.k)}});
+$("kTable").addEventListener("click",ev=>{const r=ev.target.closest("tr[data-k]");if(r)openKpi(r.dataset.k)});
+const kdClose=()=>$("kOv").classList.remove("on");$("kdClose").onclick=kdClose;$("kdCancel").onclick=kdClose;
+$("kdSave").onclick=async()=>{if(!kcur||!db)return;const P=kPeriod(),values={};
+  for(const i of $("kdTable").querySelectorAll("input[data-c]"))if(i.value!==""){let v=+i.value;if(isNaN(v)||v<0){toast("Scores must be zero or more.");i.focus();return}if(i.max&&v>+i.max){toast("Ratings go from 1 to 5.");i.focus();return}values[i.dataset.c]=v}
+  $("kdSave").disabled=true;
+  try{await db.collection("kpiscores").doc(P+"_"+safeId(kcur.k)).set({period:P,person:kcur.k,name:kcur.name,values,comment:$("kdComment").value.trim(),updatedBy:me,updatedAt:Date.now()});kdClose();toast("KPI scores saved.")}
+  catch(e){toast("Couldn't save — only a super admin can enter KPI scores.")}$("kdSave").disabled=false};
+// set-up editor
+function drawCfg(){
+  $("kcList").innerHTML=kdraft.criteria.map((c,i)=>`<div class="crit" data-i="${i}">
+   <div><label>KPI area</label><input data-f="name" value="${esc(c.name)}"></div>
+   <div><label>Measured by</label><select data-f="src">${Object.entries(SRC).map(([k,v])=>`<option value="${k}"${k===c.src?" selected":""}>${esc(v)}</option>`).join("")}</select></div>
+   <div><label>Monthly target</label><input data-f="target" type="number" step="any" min="0" value="${esc(c.target)}"></div>
+   <div><label>Weight %</label><input data-f="weight" type="number" step="any" min="0" value="${esc(c.weight)}"></div>
+   <div><label>Better when</label><select data-f="better"><option value="higher"${c.better!=="lower"?" selected":""}>Higher</option><option value="lower"${c.better==="lower"?" selected":""}>Lower</option></select></div>
+   <button type="button" class="ghost" data-del="${i}" aria-label="Remove ${esc(c.name)}">✕</button></div>`).join("")||`<p class="empty">No KPI areas yet.</p>`;
+  const w=kdraft.criteria.reduce((a,c)=>a+(+c.weight||0),0);$("kcW").textContent=`Total weight ${w}%`+(w!==100?" — it doesn't have to be exactly 100; scores are scaled to the total.":"");
+  const hid=new Set(kdraft.hidden),m={};for(const e of list){const k=pkey(e);if(k&&!m[k])m[k]=plabel(k,e)}for(const n of kdraft.people){const k="n:"+n.trim().toLowerCase();if(!m[k])m[k]=n}
+  $("kcPeople").innerHTML=Object.keys(m).map(k=>`<span class="chip${hid.has(k)?" off":""}">${esc(m[k])}<button type="button" data-tog="${esc(k)}">${hid.has(k)?"Include":kdraft.people.some(n=>"n:"+n.trim().toLowerCase()===k)&&!list.some(e=>pkey(e)===k)?"Remove":"Exclude"}</button></span>`).join("")||`<span class="sub">Nobody yet.</span>`;
+}
+$("kCfgBtn").onclick=()=>{kdraft=JSON.parse(JSON.stringify({criteria:crit(),people:(kcfg&&kcfg.people)||[],hidden:(kcfg&&kcfg.hidden)||[]}));if(!kdraft.criteria.length)kdraft.criteria=JSON.parse(JSON.stringify(DEFAULT_CRIT));drawCfg();$("kcOv").classList.add("on")};
+$("kcList").addEventListener("input",ev=>{const r=ev.target.closest("[data-i]"),f=ev.target.dataset.f;if(!r||!f)return;const c=kdraft.criteria[+r.dataset.i];c[f]=f==="target"||f==="weight"?ev.target.value:ev.target.value;
+  if(f==="src"){if(c.src==="turn"||c.src==="late"){c.better="lower"}else c.better="higher";if(c.src==="m_rate")c.target=5;drawCfg()}
+  if(f==="weight"){const w=kdraft.criteria.reduce((a,x)=>a+(+x.weight||0),0);$("kcW").textContent=`Total weight ${w}%`}});
+$("kcList").addEventListener("change",ev=>{if(ev.target.dataset.f==="src"||ev.target.dataset.f==="better"){const r=ev.target.closest("[data-i]");kdraft.criteria[+r.dataset.i][ev.target.dataset.f]=ev.target.value}});
+$("kcList").addEventListener("click",ev=>{const b=ev.target.closest("[data-del]");if(b){kdraft.criteria.splice(+b.dataset.del,1);drawCfg()}});
+$("kcAdd").onclick=()=>{kdraft.criteria.push({id:"c"+Date.now().toString(36),name:"New KPI area",src:"m_rate",target:5,weight:5,better:"higher"});drawCfg();const ins=$("kcList").querySelectorAll('input[data-f="name"]');ins[ins.length-1].select()};
+$("kcDefaults").onclick=()=>{const have=new Set(kdraft.criteria.map(c=>c.name));for(const c of DEFAULT_CRIT)if(!have.has(c.name))kdraft.criteria.push({...c,id:"c"+Math.random().toString(36).slice(2,8)});drawCfg()};
+$("kcAddP").onclick=()=>{const n=$("kcNew").value.trim();if(!n)return;if(!kdraft.people.some(x=>x.toLowerCase()===n.toLowerCase()))kdraft.people.push(n);$("kcNew").value="";drawCfg()};
+$("kcNew").addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();$("kcAddP").click()}});
+$("kcPeople").addEventListener("click",ev=>{const b=ev.target.closest("[data-tog]");if(!b)return;const k=b.dataset.tog;
+  if(b.textContent==="Remove"){kdraft.people=kdraft.people.filter(n=>"n:"+n.trim().toLowerCase()!==k)}else{const h=new Set(kdraft.hidden);h.has(k)?h.delete(k):h.add(k);kdraft.hidden=[...h]}drawCfg()});
+const kcClose=()=>$("kcOv").classList.remove("on");$("kcClose").onclick=kcClose;$("kcCancel").onclick=kcClose;
+$("kcSave").onclick=async()=>{if(!db)return;const cs=kdraft.criteria.map(c=>({id:c.id,name:String(c.name||"").trim()||"KPI area",src:c.src,target:+c.target||0,weight:+c.weight||0,better:c.better==="lower"?"lower":"higher"}));
+  if(cs.some(c=>c.src==="m_rate"&&(c.target<1||c.target>5))){toast("Rating targets go from 1 to 5.");return}
+  $("kcSave").disabled=true;
+  try{await db.doc("kpi/config").set({criteria:cs,people:kdraft.people,hidden:kdraft.hidden,updatedBy:me,updatedAt:Date.now()});kcClose();toast("KPI set-up saved.")}
+  catch(e){toast("Couldn't save — only a super admin can change the KPI set-up.")}$("kcSave").disabled=false};
+// KPI PDF
+$("kPdf").onclick=async()=>{
+  if(!dl)return;const btn=$("kPdf");btn.disabled=true;btn.textContent="Building PDF…";
+  try{const J=await loadPDF(),R=kpiAll(),cs=crit(),title="Sales KPI Report — "+perLabel();
+    const doc=new J.jsPDF({orientation:"landscape",unit:"mm",format:"a4",compress:true}),PW=297,M=10,NAVY=[10,80,139],SUN=[243,146,0],GREY=[90,98,106],INK=[17,20,23],hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+    doc.addImage(LOGO,"JPEG",M,6,30,17.6);doc.setFont("helvetica","bold");doc.setFontSize(16);doc.setTextColor(...NAVY);doc.text(tx(title),M+36,14);
+    doc.setFont("helvetica","normal");doc.setFontSize(8.5);doc.setTextColor(...GREY);doc.text(tx("Prepared by "+nm(me)+" on "+fdt(Date.now())),M+36,20.5);
+    doc.setDrawColor(...SUN);doc.setLineWidth(1.2);doc.line(M,26,PW-M,26);
+    // ranking bars
+    let y=33;doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...NAVY);doc.text("Overall KPI ranking",M,y);y+=4;
+    for(const [i,p] of R.entries()){const b=band(p.tot);y+=7;doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(...INK);doc.text(tx((p.tot==null?"–":(i+1)+".")+" "+p.name),M,y);
+      doc.setFillColor(232,236,239);doc.rect(M+55,y-3.6,150,4.6,"F");if(p.tot!=null){doc.setFillColor(...hex(b[1]));doc.rect(M+55,y-3.6,150*Math.min(1,p.tot/120),4.6,"F")}
+      doc.setTextColor(...hex(b[1]));doc.text(p.tot==null?"Not scored":Math.round(p.tot)+"%  "+b[0],M+210,y);if(y>185){doc.addPage();y=M}}
+    doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...GREY);doc.text("Bands: Excellent 90%+ · Good 75–89% · Fair 60–74% · Needs improvement below 60%. Bars are scaled to 120%.",M,y+7);
+    const T=(sy,t,head,body,opt)=>{doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(...NAVY);doc.text(tx(t),M,sy);
+      doc.autoTable(Object.assign({startY:sy+3,head:[head.map(tx)],body:body.map(r=>r.map(c=>typeof c==="object"?c:tx(c))),theme:"grid",margin:{left:M,right:M,top:12,bottom:14},
+        styles:{fontSize:8,cellPadding:1.6,lineColor:[195,202,209],lineWidth:.15,textColor:INK},headStyles:{fillColor:NAVY,textColor:255,fontStyle:"bold"},alternateRowStyles:{fillColor:[245,247,249]}},opt||{}));return doc.lastAutoTable.finalY};
+    const fill={"Excellent":[214,240,224],"Good":[220,231,251],"Fair":[248,236,210],"Needs improvement":[251,219,216]};
+    let ty=T(y+16>170?(doc.addPage(),M+5):y+16,"KPI areas, targets and weights",["KPI area","Measured by","Target ("+(view==="year"?"year":"month")+")","Better when","Weight"],cs.map(c=>[c.name,SRC[c.src]||"",fmtT(c).replace("≤","<="),c.better==="lower"?"Lower":"Higher",(+c.weight||0)+"%"]));
+    doc.addPage();
+    T(M+5,"Scorecard — score % (actual)",["Person",...cs.map(c=>c.name),"Overall"],R.map(p=>[p.name,...p.rows.map(r=>({content:tx((r.sc==null?"–":Math.round(r.sc)+"%")+"\n"+fmtA(r.c,r.a)),styles:{fillColor:fill[band(r.sc)[0]]||[255,255,255]}})),{content:tx(p.tot==null?"–":Math.round(p.tot)+"%\n"+band(p.tot)[0]),styles:{fontStyle:"bold",fillColor:fill[band(p.tot)[0]]||[255,255,255]}}]),{styles:{fontSize:7.5,cellPadding:1.5,halign:"center",lineColor:[195,202,209],lineWidth:.15,textColor:INK},columnStyles:{0:{halign:"left",fontStyle:"bold"}}});
+    const com=R.map(p=>{const P=kPeriod();const c=view==="month"?((kscores[P+"_"+safeId(p.k)]||{}).comment||""):Object.values(kscores).filter(x=>x.person===p.k&&String(x.period).startsWith(P)&&x.comment).map(x=>MONF[+x.period.slice(5,7)-1]+": "+x.comment).join("\n");return[p.name,c]}).filter(r=>r[1]);
+    if(com.length){let sy=doc.lastAutoTable.finalY+10;if(sy>175){doc.addPage();sy=M+5}T(sy,"Evaluator's comments",["Person","Comments"],com,{columnStyles:{0:{cellWidth:45,fontStyle:"bold"}}})}
+    const n=doc.getNumberOfPages();for(let p=1;p<=n;p++){doc.setPage(p);doc.setDrawColor(...SUN);doc.setLineWidth(.5);doc.line(M,201,PW-M,201);doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(...GREY);doc.text(tx("Micmar Energy · "+title),M,205);doc.text(`Page ${p} of ${n}`,PW-M,205,{align:"right"})}
+    await dl.save({filename:"Sales KPI "+perLabel().replace("Year ","")+".pdf",data:doc.output("blob")});
+  }catch(e){if(!(e&&e.code==="declined"))toast(e&&e.code?"PDF download isn't available here.":"Couldn't build the PDF — check your connection and try again.")}
+  btn.disabled=false;btn.textContent="KPI PDF"};
+
+/* ---------- Excel import of old records ---------- */
+const FIELDS=[["ref","Ref / enquiry no.",["ref","enquiry no","enq no","reference","s/n ref","enquiry number","enquiry ref"]],
+ ["enqDate","Enquiry received / submitted date",["enquiry date","date received","received date","enquiry received","date of enquiry","date submitted","start date","date"]],
+ ["customer","Customer / client / contact name",["customer contact name","contact name","contact person","client name","client","customer name","customer","name"]],
+ ["company","Company name",["company","company name","customer name","organisation","organization","firm"]],
+ ["phone","Phone number",["phone","phone number","mobile","cell","contact no","contact number","tel"]],
+ ["email","Email",["email","e-mail","email address"]],
+ ["category","Type / industry sector",["type","category","enquiry type","industry sector","nature","nature of project","sales nature"]],
+ ["detail","Enquiry detail / project",["enquiry detail","enquiry details","detail","details","description","enquiry","requirement","scope","task","project"]],
+ ["receivedByName","Received by",["received by","logged by","taken by","attended by"]],
+ ["quoteSent","Quotation sent (yes/no)",["quotation sent","quote sent","quoted"]],
+ ["quoteDate","Date quotation sent",["quotation date","date quotation sent","quote date","date sent","quotation sent date"]],
+ ["quoteNo","Quotation no.",["quotation no","quotation number","quote no","quote number","quotation ref"]],
+ ["quoteValue","Quotation value / potential",["quotation value","potential","value","amount","quote value","quotation amount","price"]],
+ ["handlerName","Person handling / assigned to",["handled by","person handling","sales person","salesperson","assigned to","owner","responsible","engineer","handler"]],
+ ["status","Progress / status",["progress","status","stage","outcome","result"]],
+ ["reason","Reason / remarks",["reason","remarks","remark","comments","comment","notes","note"]],
+ ["expClose","Expected closing date",["expected closing date","expected close","closing date","close date","target date"]],
+ ["closedDate","Actual closing date",["actual closing date","closed date","date closed","date won","date lost"]],
+ ["followUp","Next follow-up / action date",["follow up","follow-up","next follow up","follow up date","next action"]]];
+const DATEF=new Set(["enqDate","quoteDate","expClose","closedDate","followUp"]);
+let XL=null,wb=null,grid=[],cols=[],impName="";
+const norm=x=>String(x??"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const ymd=(y,m,d)=>y+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+function toDate(v){
+  if(v===""||v==null)return"";
+  if(typeof v==="number"&&v>20000&&v<80000){const d=new Date(Date.UTC(1899,11,30)+Math.round(v)*864e5);return ymd(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate())}
+  const t=String(v).trim();let m;
+  if(m=t.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/))return ymd(m[1],+m[2],+m[3]);
+  if(m=t.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})$/)){let y=+m[3];if(y<100)y+=2000;let d=+m[1],mo=+m[2];if(mo>12&&d<=12)[d,mo]=[mo,d];return ymd(y,mo,d)}
+  if(m=t.match(/^(\d{1,2})[\s-]+([A-Za-z]{3})[A-Za-z]*[\s-,]+(\d{2,4})$/)){const mo=MON.findIndex(x=>x.toLowerCase()===m[2].toLowerCase())+1;let y=+m[3];if(y<100)y+=2000;if(mo)return ymd(y,mo,+m[1])}
+  if(m=t.match(/^([A-Za-z]{3})[A-Za-z]*\s+(\d{1,2}),?\s+(\d{4})$/)){const mo=MON.findIndex(x=>x.toLowerCase()===m[1].toLowerCase())+1;if(mo)return ymd(+m[3],mo,+m[2])}
+  return"";
+}
+function toStatus(v){const t=norm(v);if(!t)return"";
+  if(/cancel|no response|not responding|dropped|withdrawn|completed|complete/.test(t))return"completed";
+  if(/\blost\b|lose|regret|unsuccess|rejected|declined/.test(t))return"lost";
+  if(/\bwon\b|\bwin\b|bought|order received|\bpo\b|purchase order|awarded|confirmed|executed|closed won/.test(t))return"won";
+  if(/fund|budget|finance|payment/.test(t))return"funds";
+  if(/hold|pending client|postpone/.test(t))return"funds";
+  if(/quotation in progress|eval|review|consider|negotiat|follow|on going|delayed|on hold|in progress/.test(t))return"eval";
+  if(/quot|sent|submit|offer/.test(t))return"quoted";
+  if(/new|received|open|not quoted|not started|pending/.test(t))return"new";
+  return"?";
+}
+const yes=v=>/^(y|yes|true|1|sent|done|x|✓|✔)$/i.test(String(v??"").trim());
+async function loadXL(){if(XL)return XL;await new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});return XL=window.XLSX}
+function pickSheet(){
+  grid=XL.utils.sheet_to_json(wb.Sheets[$("impSheet").value],{header:1,raw:true,defval:""}).filter(r=>r.some(c=>String(c).trim()!==""));
+  let h=grid.findIndex(r=>{const a=r.map(norm);return (a.includes("task")&&a.includes("quotation no"))||(a.includes("client name")&&a.includes("project"))||(a.includes("customer name")&&a.includes("status"))});
+  if(h<0)h=grid.findIndex(r=>r.filter(c=>String(c).trim()!=="").length>=3);if(h<0)h=0;$("impHead").value=h+1;buildMap();
+}
+function buildMap(){
+  const h=Math.max(0,(+$("impHead").value||1)-1);cols=(grid[h]||[]).map((c,i)=>String(c).trim()||("Column "+(i+1)));
+  const used=new Set();
+  $("impMap").innerHTML=FIELDS.map(([k,lab,syn])=>{
+    let best=-1;for(const sy of syn){const i=cols.findIndex((c,i)=>!used.has(i)&&norm(c)===sy);if(i>=0){best=i;break}}
+    if(best<0)for(const sy of syn){const i=cols.findIndex((c,i)=>!used.has(i)&&norm(c).includes(sy));if(i>=0){best=i;break}}
+    if(best>=0)used.add(best);
+    return `<div><label for="m_${k}">${esc(lab)}</label><select id="m_${k}" data-k="${k}"><option value="-1">— not in file —</option>${cols.map((c,i)=>`<option value="${i}"${i===best?" selected":""}>${esc(c)}</option>`).join("")}</select></div>`}).join("");
+  preview();
+}
+function mapped(){
+  const h=Math.max(0,(+$("impHead").value||1)-1),M={};for(const sel of $("impMap").querySelectorAll("select"))M[sel.dataset.k]=+sel.value;
+  const out=[];
+  for(let ri=h+1;ri<grid.length;ri++){
+    const r=grid[ri],g=k=>M[k]>=0?r[M[k]]:"",v=k=>String(g(k)??"").trim();
+    const o={ref:v("ref"),customer:v("customer"),company:v("company"),phone:v("phone"),email:v("email"),category:v("category")||"Other",detail:v("detail"),receivedByName:v("receivedByName"),handlerName:v("handlerName"),quoteNo:v("quoteNo"),quoteValue:v("quoteValue"),reason:v("reason"),sourceStatus:v("status"),sourceRow:ri+1};
+    for(const k of DATEF)o[k]=toDate(g(k));
+    if(!o.customer&&!o.company&&!o.detail&&!o.ref&&!o.quoteNo)continue;
+    const issues=[];
+    if(!o.customer&&!o.company)issues.push("Missing customer/client name");
+    if(!o.detail)issues.push("Missing task/project description");
+    if(o.enqDate==="" && g("enqDate")!=="")issues.push("Unrecognised date format");
+    if(o.quoteValue!==""&&!Number.isFinite(Number(o.quoteValue.replace(/,/g,""))))issues.push("Quotation value is not numeric");
+    if(o.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email))issues.push("Invalid email address");
+    if(!o.customer)o.customer=o.company;
+    const st=toStatus(v("status"));o.status=st&&st!=="?"?st:"new";
+    if(st==="?"&&o.sourceStatus)issues.push("Unmapped status: "+o.sourceStatus);
+    o.quoteSent=M.quoteSent>=0?yes(g("quoteSent"))||!!o.quoteDate:!!(o.quoteDate||o.quoteNo||["quoted","eval","funds","won"].includes(o.status));
+    if(o.status==="new"&&o.quoteSent)o.status="quoted";
+    if(!isOpen(o.status)&&!o.closedDate&&o.expClose)o.closedDate=o.expClose;
+    o.validation=issues;
+    out.push(o);
+  }
+  return out;
+}
+function duplicateKeys(o){const a=[];if(o.ref)a.push("ref:"+norm(o.ref));if(o.quoteNo)a.push("quote:"+norm(o.quoteNo));if(o.customer&&o.detail&&o.enqDate)a.push("fallback:"+[o.customer,o.detail,o.enqDate].map(norm).join("|"));return a}
+function duplicateKey(o){return duplicateKeys(o)[0]||"fallback:"+[o.customer,o.detail,o.enqDate].map(norm).join("|")}
+function duplicateSet(){const set=new Set();for(const e of list){for(const k of duplicateKeys(e))set.add(k)}return set}
+function preview(){
+  const rs=mapped(),seen=duplicateSet(),inFile=new Set();let dup=0,invalid=0;
+  for(const o of rs){const keys=duplicateKeys(o);if(keys.some(k=>seen.has(k)||inFile.has(k))){o.isDuplicate=true;dup++}else{o.isDuplicate=false;keys.forEach(k=>inFile.add(k))}if(o.validation.length)invalid++}
+  window._micmarImportRows=rs;
+  const ready=rs.length-dup-invalid;
+  $("impInfo").textContent=`${impName}: ${rs.length} rows detected · ${ready} ready · ${dup} duplicates to skip · ${invalid} rows need correction`;
+  $("impPrev").innerHTML=rs.length?`<table><thead><tr><th>Excel row</th><th>Customer</th><th>Project / task</th><th>Date</th><th>Value (ZMW)</th><th>Status</th><th>Validation</th></tr></thead><tbody>${rs.slice(0,20).map(o=>`<tr><td>${o.sourceRow}</td><td>${esc(o.customer)}</td><td>${esc(o.detail)}</td><td>${esc(fd(o.enqDate))}</td><td>${esc(o.quoteValue)}</td><td>${esc(o.sourceStatus||ST[o.status].label)}</td><td>${o.isDuplicate?"Duplicate — skip":o.validation.length?esc(o.validation.join("; ")):"Valid"}</td></tr>`).join("")}</tbody></table><p class="sub">Showing first ${Math.min(20,rs.length)} of ${rs.length} rows. Rows with validation errors are excluded; duplicate rows are skipped.</p>`:"";
+  $("impGo").disabled=ready===0;$("impGo").textContent=ready?`Import ${ready} valid records`:"Nothing ready to import";
+}
+$("importBtn").onclick=()=>$("impFile").click();
+$("impFile").onchange=async()=>{
+  const f=$("impFile").files[0];$("impFile").value="";if(!f)return;impName=f.name;
+  $("impOv").classList.add("on");$("impInfo").textContent="Reading "+f.name+"…";$("impMap").innerHTML="";$("impPrev").innerHTML="";$("impMsg").textContent="";$("impProgW").hidden=true;$("impGo").disabled=true;
+  const n=norm(f.name);$("impBranch").value=n.includes("kitwe")?"Kitwe":"Lusaka";
+  try{await loadXL();wb=XL.read(await f.arrayBuffer(),{type:"array"});
+    $("impSheet").innerHTML=wb.SheetNames.map(n=>`<option>${esc(n)}</option>`).join("");$("sheetWrap").hidden=false;
+    const preferred=$("impBranch").value==="Lusaka"?wb.SheetNames.find(x=>norm(x).includes("quotation summary")):wb.SheetNames.find(x=>norm(x).includes("quotation tracker"));
+    if(preferred)$("impSheet").value=preferred;pickSheet();
+  }catch(e){$("impInfo").textContent="Couldn't read that file. Save it as .xlsx or .csv and try again."}
+};
+$("impSheet").onchange=pickSheet;$("impHead").oninput=buildMap;$("impMap").onchange=preview;$("impBranch").onchange=()=>{if(wb){const p=$("impBranch").value==="Lusaka"?wb.SheetNames.find(x=>norm(x).includes("quotation summary")):wb.SheetNames.find(x=>norm(x).includes("quotation tracker"));if(p)$("impSheet").value=p;pickSheet()}};
+const impClose=()=>{if(!$("impGo").dataset.busy)$("impOv").classList.remove("on")};
+$("impClose").onclick=impClose;$("impCancel").onclick=impClose;
+$("impHistoryBtn").onclick=async()=>{const box=$("impHistory");box.textContent="Loading import history…";try{const {data,error}=await sb.from("import_batches").select("id,branch,source_file,total_rows,imported_rows,skipped_duplicates,invalid_rows,failed_rows,created_at").order("created_at",{ascending:false}).limit(15);if(error)throw error;box.innerHTML=(data||[]).length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Branch</th><th>File</th><th>Rows</th><th>Imported</th><th>Skipped</th><th>Invalid</th><th>Failed</th></tr></thead><tbody>${data.map(x=>`<tr><td>${esc(new Date(x.created_at).toLocaleString())}</td><td>${esc(x.branch)}</td><td>${esc(x.source_file)}</td><td>${x.total_rows}</td><td>${x.imported_rows}</td><td>${x.skipped_duplicates}</td><td>${x.invalid_rows}</td><td>${x.failed_rows}</td></tr>`).join("")}</tbody></table></div>`:"No imports have been recorded yet."}catch(e){box.textContent="Import history is not available. Run the supplied SQL migration first. "+(e.message||"")}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+$("impGo").onclick=async()=>{
+  const rs=window._micmarImportRows||mapped();if(!rs.length||!db)return;const go=$("impGo");go.dataset.busy="1";go.disabled=true;$("impProgW").hidden=false;
+  const branch=$("impBranch").value;let added=0,skipped=0,invalid=0,failed=0;const seen=duplicateSet(),within=new Set();
+  for(let i=0;i<rs.length;i++){
+    const o=rs[i],keys=duplicateKeys(o);if(o.validation.length){invalid++;continue}if(keys.some(k=>seen.has(k)||within.has(k))){skipped++;continue}keys.forEach(k=>within.add(k));
+    try{
+      const now=Date.now(),ref=o.ref||`OLD-${branch.toUpperCase().slice(0,1)}-${(o.enqDate||today()).replace(/-/g,"").slice(2)}-${String(o.sourceRow).padStart(4,"0")}`;
+      const reason=[o.reason,o.sourceStatus?`Original Excel status: ${o.sourceStatus}`:"",o.handlerName?`Original assigned person: ${o.handlerName}`:"",`Imported from ${branch} Excel row ${o.sourceRow}`].filter(Boolean).join(" | ");
+      const payload={...o,ref,reason,handledBy:branch==="Kitwe"?me:"",receivedBy:me,imported:true,createdAt:now,updatedBy:me,updatedAt:now,history:[{t:now,by:me,msg:`Imported from ${branch}: ${impName} (row ${o.sourceRow})`}]};
+      delete payload.validation;delete payload.isDuplicate;delete payload.sourceRow;delete payload.sourceStatus;delete payload.handlerName;delete payload.receivedByName;
+      await db.collection("enquiries").doc().set(payload);added++;
+    }catch(e){failed++;console.error("Excel import row failed",o.sourceRow,e)}
+    $("impProg").style.width=((i+1)*100/rs.length)+"%";$("impMsg").textContent=`Importing… ${added} imported · ${skipped} duplicates skipped · ${invalid} invalid · ${failed} failed`;
+  }
+  try{const {error}=await sb.from("import_batches").insert({branch,source_file:impName,total_rows:rs.length,imported_rows:added,skipped_duplicates:skipped,invalid_rows:invalid,failed_rows:failed,imported_by:me,details:{sheet:$("impSheet").value,header_row:+$("impHead").value}});if(error)throw error}
+  catch(e){console.error("Import history save failed",e);$("impMsg").textContent=`Records imported (${added}), but import history could not be saved. Apply the import-history SQL migration. ${e.message||""}`;delete go.dataset.busy;go.disabled=false;return}
+  delete go.dataset.busy;go.disabled=false;$("impMsg").textContent=`Completed: ${added} imported · ${skipped} duplicates skipped · ${invalid} invalid · ${failed} failed.`;toast("Excel import finished.");preview();
+};
+$("tplBtn").onclick=async()=>{if(!dl)return;
+  const h=FIELDS.map(f=>f[1]);const ex=["ENQ-2025-001","15/03/2025","John Banda","ZamCo Ltd","0977000000","john@zamco.co.zm","Solar PV","20 kW hybrid system for office","Mubanga","Yes","20/03/2025","Q-2025-014","185000","Mubanga","Under evaluation","Awaiting board approval","30/04/2025","","05/04/2025"];
+  try{await dl.save({filename:"Enquiry import template.csv",data:"﻿"+h.join(",")+"\r\n"+ex.map(v=>/[",]/.test(v)?'"'+v+'"':v).join(",")})}catch(e){}
+};
+
+// Supabase connection. Publishable keys are intended for browser use; never add a service-role key here.
+const SUPABASE_URL="https://wcmhjenhvhytbnkypajn.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_u9ehhO3En9jEihtI91uQtA_1fM4KYqU";
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const aliases={
+  enquiries:{ref:"enquiry_ref",customer:"customer_name",company:"company_name",phone:"customer_phone",email:"customer_email",detail:"description",enqDate:"received_date",handledBy:"assigned_to",receivedBy:"received_by",quoteSent:"quotation_sent",quoteNo:"quotation_number",quoteDate:"quotation_sent_date",quoteValue:"quotation_value",reason:"reason_remarks",expClose:"expected_closing_date",closedDate:"actual_closing_date",followUp:"next_follow_up_date",assessNeed:"site_assessment_needed",assessDate:"site_assessment_date",assessTime:"site_assessment_time",assessLoc:"site_assessment_location",assessBy:"site_assessment_by",assessStatus:"site_assessment_status",assessNotes:"site_assessment_notes",createdAt:"created_at",updatedAt:"updated_at",updatedBy:"updated_by"},
+  activities:{date:"activity_date",endDate:"end_date",time:"start_time",endTime:"end_time",createdBy:"created_by",updatedBy:"updated_by",createdAt:"created_at",updatedAt:"updated_at"}
+};
+const snake=k=>k.replace(/[A-Z]/g,c=>"_"+c.toLowerCase());
+const camel=k=>k.replace(/_([a-z])/g,(_,c)=>c.toUpperCase());
+const STATUS_TO_DB={new:"New",eval:"Quotation in Progress",quoted:"Quotation Sent",funds:"In Progress",won:"Won",lost:"Lost",completed:"Completed"};
+const DB_TO_STATUS=Object.fromEntries(Object.entries(STATUS_TO_DB).map(([k,v])=>[v,k]));
+const DATE_COLUMNS=new Set(["received_date","quotation_sent_date","expected_closing_date","actual_closing_date","next_follow_up_date","site_assessment_date"]);
+const TIME_COLUMNS=new Set(["site_assessment_time","start_time","end_time"]);
+const NUMERIC_COLUMNS=new Set(["quotation_value"]);
+function toDb(table,obj){
+ const out={};
+ for(const [k,v0] of Object.entries(obj||{})){
+  if(k==="id"||v0===undefined)continue;
+  const col=(aliases[table]||{})[k]||snake(k);let v=v0;
+  if(table==="enquiries"&&k==="status")v=STATUS_TO_DB[v]||v;
+  if(DATE_COLUMNS.has(col)&&v==="")v=null;
+  if(TIME_COLUMNS.has(col)&&v==="")v=null;
+  if(NUMERIC_COLUMNS.has(col)){
+   if(v===""||v==null)v=null;
+   else{const n=Number(String(v).replace(/,/g,""));v=Number.isFinite(n)?n:null}
+  }
+  if(["created_at","updated_at"].includes(col)&&typeof v==="number")v=new Date(v).toISOString();
+  if(["assigned_to","received_by","updated_by","created_by"].includes(col)&&v==="")v=null;
+  if(v===""&&["quotation_number","customer_phone","customer_email","company_name","reason_remarks","site_assessment_location","site_assessment_by","site_assessment_notes"].includes(col))v=null;
+  out[col]=v;
+ }
+ if(table==="enquiries"&&!out.enquiry_title)out.enquiry_title=out.company_name||out.category||"Enquiry";
+ return out;
+}
+function fromDb(table,row){
+ const rev=Object.fromEntries(Object.entries(aliases[table]||{}).map(([a,b])=>[b,a]));const out={};
+ for(const [k,v] of Object.entries(row||{}))out[rev[k]||camel(k)]=v;
+ if(table==="enquiries"&&out.status)out.status=DB_TO_STATUS[out.status]||out.status;
+ return out;
+}
+function makeSnap(rows){return {docs:rows.map(row=>({id:row.id,data:()=>row})),metadata:{fromCache:false},exists:rows.length>0,data:()=>rows[0]||null}}
+const tableName=n=>n==="kpiscores"?"kpi_scores":n;
+db={
+ collection(name){const table=tableName(name);return {
+  doc(id){return {
+   async set(data){
+    if(table==="kpi_configs"){
+      const dep=data.department||"Sales";const payload={department:dep,criteria:data.criteria||[],updated_by:me,updated_at:new Date().toISOString()};const {error}=await sb.from(table).upsert(payload,{onConflict:"department"});if(error)throw error;return;
+    }
+    if(table==="kpi_scores"){
+      const period=String(data.period||"").length===7?data.period+"-01":data.period;
+      const payload={profile_id:data.person,department:data.department||"Sales",period,values:data.values||{},comment:data.comment||"",evaluated_by:me,updated_at:new Date().toISOString()};const {error}=await sb.from(table).upsert(payload,{onConflict:"profile_id,period"});if(error)throw error;return;
+    }
+    const payload=toDb(table,data);if(id)payload.id=id;const {error}=await sb.from(table).upsert(payload);if(error)throw error;
+   },
+   async update(data){const payload=toDb(table,data);const {error}=await sb.from(table).update(payload).eq("id",id);if(error)throw error},
+   async delete(){const {error}=await sb.from(table).delete().eq("id",id);if(error)throw error}
+  }},
+  onSnapshot(cb,errCb){let stopped=false,last="";const refresh=async()=>{try{let q=sb.from(table).select("*");if(table==="kpi_configs")q=q.eq("department","Sales");const {data,error}=await q;if(error)throw error;let rows=(data||[]).map(r=>fromDb(table,r));if(table==="kpi_configs")rows=rows.map(r=>({...r,id:"kpi/config"}));if(table==="kpi_scores")rows=rows.map(r=>({...r,period:String(r.period||"").slice(0,7),person:r.profileId,updatedBy:r.evaluatedBy,updatedAt:r.updatedAt?new Date(r.updatedAt).getTime():Date.now()}));if(table==="enquiries")rows=rows.map(r=>({...r,createdAt:r.createdAt?new Date(r.createdAt).getTime():0,updatedAt:r.updatedAt?new Date(r.updatedAt).getTime():0}));if(table==="activities")rows=rows.map(r=>({...r,createdAt:r.createdAt?new Date(r.createdAt).getTime():0,updatedAt:r.updatedAt?new Date(r.updatedAt).getTime():0}));const sig=JSON.stringify(rows);if(sig!==last){last=sig;cb(makeSnap(rows))}}catch(e){if(errCb)errCb(e);else console.error(e)}};refresh();const timer=setInterval(()=>{if(!stopped)refresh()},12000);return ()=>{stopped=true;clearInterval(timer)}}
+ };
+ },
+ doc(path){return {async set(data){if(path==="kpi/config"){const {error}=await sb.from("kpi_configs").upsert({department:"Sales",criteria:data.criteria||[],updated_by:me,updated_at:new Date().toISOString()},{onConflict:"department"});if(error)throw error}}}}
+};
+user={async id(){return me},async canEdit(){return role==="admin"},async can(){return role!=="viewer"},async profiles(ids){const {data,error}=await sb.from("profiles").select("id,full_name").in("id",ids);if(error)throw error;return Object.fromEntries((data||[]).map(x=>[x.id,{name:x.full_name}]))},async search(q){const {data,error}=await sb.from("profiles").select("id,full_name,email").ilike("full_name",`%${q}%`).limit(8);if(error)throw error;return (data||[]).map(x=>({id:x.id,name:x.full_name,email:x.email}))}};
+dl={async save({filename,data}){const blob=data instanceof Blob?data:new Blob([data],{type:filename.endsWith(".pdf")?"application/pdf":"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}};
+async function startApp(session){
+ const authGate=$("authGate");const authUser=session.user;me=authUser.id;
+ let {data:profile,error}=await sb.from("profiles").select("*").eq("id",me).maybeSingle();
+ if(error)throw error;
+ if(!profile){throw new Error("Your Supabase login is valid, but no employee profile exists yet. Ask the administrator to add your Auth user ID to public.profiles with your name, role and department.")}
+ if(profile.is_active===false)throw new Error("This employee account is inactive. Contact the administrator.");
+ const roleValue=String(profile.role||"").trim().toLowerCase().replace(/[\s-]+/g,"_");
+ role=["admin","administrator","super_admin","superadministrator","owner"].includes(roleValue)?"admin":(["viewer","read_only","readonly"].includes(roleValue)?"viewer":"staff");
+ names[me]=profile.full_name||authUser.email;
+ authGate.style.display="none";$("signOutBtn").style.display="block";
+ $("meName").innerHTML=`<b>${esc(profile.full_name||authUser.email)}</b>`;
+ const r=$("meRole");r.textContent=role==="admin"?"Super admin":profile.department||"Staff";r.classList.toggle("sa",role==="admin");
+ $("newBtn").hidden=false;$("teamBtn").hidden=role!=="admin";$("importBtn").hidden=role!=="admin";$("reportBtn").hidden=false;
+ $("tabKpi").hidden=role==="viewer";
+ db.collection("kpi_configs").onSnapshot(sn=>{const row=sn.docs[0]?.data();kcfg=row||null;if(location.hash==="#kpi")renderKpi()},e=>console.warn("KPI configuration could not be loaded",e));
+ db.collection("kpi_scores").onSnapshot(sn=>{kscores=Object.fromEntries(sn.docs.map(d=>[d.data().period+"_"+safeId(d.data().person),d.data()]));if(location.hash==="#kpi")renderKpi()},e=>console.warn("KPI scores could not be loaded",e));
+ db.collection("activities").onSnapshot(sn=>{acts=sn.docs.map(d=>({id:d.id,...d.data()}));if(location.hash==="#planner")renderPlan()},()=>{});
+ setTab();
+ db.collection("enquiries").onSnapshot(async snap=>{list=snap.docs.map(d=>({id:d.id,...d.data()}));await resolveNames();render()},err=>{$("note").textContent="Supabase could not load enquiries: "+(err.message||"check table permissions")});
+}
+$("signOutBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
+$("authForm").addEventListener("submit",async ev=>{ev.preventDefault();const b=$("authSubmit"),m=$("authMsg");b.disabled=true;b.textContent="Signing in…";m.textContent="";try{const {data,error}=await sb.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});if(error)throw error;await startApp(data.session)}catch(e){m.textContent=e.message||"Sign-in failed."}finally{b.disabled=false;b.textContent="Sign in"}});
+(async()=>{try{const {data:{session}}=await sb.auth.getSession();if(session)await startApp(session)}catch(e){$("authMsg").textContent=e.message||"Unable to connect to Supabase."}})();
+}
+</script>
+
+</body></html>
